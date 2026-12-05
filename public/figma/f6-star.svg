@@ -1,0 +1,36 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="503.116" height="483.946" viewBox="0 0 503.116 483.946" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="Star 10" opacity="0.82" filter="url(#filter0_dn_0_4)">
+<use xlink:href="#stroke0_0_4" fill="black" fill-opacity="0.42" shape-rendering="crispEdges"/>
+<mask id="stroke1_0_4" maskUnits="userSpaceOnUse" x="44.7269" y="44.788" width="414" height="395" fill="black">
+<rect fill="white" x="44.7269" y="44.788" width="414" height="395"/>
+<use xlink:href="#stroke0_0_4"/>
+</mask>
+<path d="M202.688 196.16L55.6489 196.16C53.9006 196.16 53.1737 198.397 54.5881 199.424L173.545 285.852C174.177 286.311 174.442 287.126 174.201 287.869L128.763 427.711C128.223 429.374 130.126 430.757 131.54 429.729L250.497 343.302C251.13 342.842 251.986 342.842 252.619 343.302L371.575 429.729C372.99 430.757 374.893 429.374 374.353 427.711L328.915 287.869C328.673 287.126 328.938 286.311 329.571 285.852L448.528 199.424C449.942 198.397 449.215 196.16 447.467 196.16L300.428 196.16C299.646 196.16 298.953 195.656 298.712 194.913L253.274 55.0704C252.734 53.4078 250.382 53.4077 249.841 55.0704L204.404 194.913C204.162 195.656 203.469 196.16 202.688 196.16Z" stroke-width="18.0468" stroke="white" shape-rendering="crispEdges" mask="url(#stroke1_0_4)"/>
+</g>
+<defs>
+<filter id="filter0_dn_0_4" x="1.43051e-06" y="0" width="503.116" height="483.946" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset/>
+<feGaussianBlur stdDeviation="22.4"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.41 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_4"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feTurbulence type="fractalNoise" baseFrequency="2 2" stitchTiles="stitch" numOctaves="3" result="noise" seed="5055" />
+<feColorMatrix in="noise" type="luminanceToAlpha" result="alphaNoise" />
+<feComponentTransfer in="alphaNoise" result="coloredNoise1">
+<feFuncA type="discrete" tableValues="1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 "/>
+</feComponentTransfer>
+<feComposite operator="in" in2="shape" in="coloredNoise1" result="noise1Clipped" />
+<feFlood flood-color="rgba(255, 255, 255, 0.2)" result="color1Flood" />
+<feComposite operator="in" in2="noise1Clipped" in="color1Flood" result="color1" />
+<feMerge result="effect2_noise_0_4">
+<feMergeNode in="shape" />
+<feMergeNode in="color1" />
+</feMerge>
+<feBlend mode="normal" in="effect2_noise_0_4" in2="effect1_dropShadow_0_4" result="effect2_noise_0_4"/>
+</filter>
+<path id="stroke0_0_4" d="M249.841 55.0704C250.382 53.4077 252.734 53.4078 253.274 55.0704L298.712 194.913C298.953 195.656 299.646 196.16 300.428 196.16L447.467 196.16C449.215 196.16 449.942 198.397 448.528 199.424L329.571 285.852C328.938 286.311 328.673 287.126 328.915 287.869L374.353 427.711C374.893 429.374 372.99 430.757 371.575 429.729L252.619 343.302C251.986 342.842 251.13 342.842 250.497 343.302L131.54 429.729C130.126 430.757 128.223 429.374 128.763 427.711L174.201 287.869C174.442 287.126 174.177 286.311 173.545 285.852L54.5881 199.424C53.1737 198.397 53.9006 196.16 55.6489 196.16L202.688 196.16C203.469 196.16 204.162 195.656 204.404 194.913L249.841 55.0704Z"/>
+</defs>
+</svg>

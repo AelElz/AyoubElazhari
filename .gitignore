@@ -1,0 +1,25 @@
+# dependencies
+node_modules
+
+# Next.js build output
+.next
+out
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# env files
+.env*
+!.env.example
+
+# local / editor
+.DS_Store
+.claude
+.vercel
+
+# design references (not used by the site)
+design-source
+
+# videos are served from Cloudflare R2 (scripts/upload-r2.sh), not from git
+public/**/*.mp4

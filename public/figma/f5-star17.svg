@@ -1,0 +1,23 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="23.691" height="22.5464" viewBox="0 0 23.691 22.5464" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Star 10" filter="url(#filter0_n_0_4)">
+<path d="M11.7018 0.104391C11.747 -0.0347963 11.9439 -0.0347973 11.9892 0.10439L14.6819 8.39188C14.7022 8.45413 14.7602 8.49627 14.8256 8.49627H23.5396C23.6859 8.49627 23.7468 8.68355 23.6284 8.76957L16.5786 13.8915C16.5257 13.93 16.5035 13.9982 16.5238 14.0604L19.2165 22.3479C19.2617 22.4871 19.1024 22.6028 18.984 22.5168L11.9343 17.3949C11.8813 17.3564 11.8096 17.3564 11.7567 17.3949L4.70692 22.5168C4.58852 22.6028 4.42921 22.4871 4.47444 22.3479L7.16721 14.0604C7.18743 13.9982 7.16527 13.93 7.11233 13.8915L0.0625653 8.76957C-0.0558345 8.68355 0.00501424 8.49627 0.151364 8.49627H8.86535C8.9308 8.49627 8.9888 8.45413 9.00903 8.39188L11.7018 0.104391Z" fill="black"/>
+</g>
+<defs>
+<filter id="filter0_n_0_4" x="0" y="0" width="23.691" height="22.5464" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feTurbulence type="fractalNoise" baseFrequency="23.891212463378906 23.891212463378906" stitchTiles="stitch" numOctaves="3" result="noise" seed="5055" />
+<feColorMatrix in="noise" type="luminanceToAlpha" result="alphaNoise" />
+<feComponentTransfer in="alphaNoise" result="coloredNoise1">
+<feFuncA type="discrete" tableValues="1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 "/>
+</feComponentTransfer>
+<feComposite operator="in" in2="shape" in="coloredNoise1" result="noise1Clipped" />
+<feFlood flood-color="rgba(255, 255, 255, 0.2)" result="color1Flood" />
+<feComposite operator="in" in2="noise1Clipped" in="color1Flood" result="color1" />
+<feMerge result="effect1_noise_0_4">
+<feMergeNode in="shape" />
+<feMergeNode in="color1" />
+</feMerge>
+</filter>
+</defs>
+</svg>

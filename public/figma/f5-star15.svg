@@ -1,0 +1,24 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="2198.54" height="920.688" viewBox="0 0 2198.54 920.688" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Star 15" filter="url(#filter0_nf_0_27)">
+<path d="M1098.16 6.55506C1098.72 5.81497 1099.83 5.81498 1100.38 6.55507L1358.73 352.427C1358.99 352.777 1359.4 352.982 1359.84 352.982H2191.16C2192.74 352.982 2193.08 355.206 2191.57 355.683L1521.61 567.416C1520.71 567.703 1520.35 568.799 1520.92 569.561L1777.06 912.474C1777.87 913.55 1776.82 915.024 1775.54 914.619L1099.69 701.024C1099.42 700.938 1099.13 700.938 1098.85 701.024L423.002 914.619C421.721 915.024 420.674 913.55 421.478 912.474L677.62 569.561C678.189 568.799 677.836 567.703 676.929 567.416L6.96696 355.683C5.4599 355.206 5.80296 352.982 7.38349 352.982H838.703C839.139 352.982 839.549 352.777 839.81 352.427L1098.16 6.55506Z" fill="black" fill-opacity="0.68"/>
+</g>
+<defs>
+<filter id="filter0_nf_0_27" x="0" y="1.19209e-07" width="2198.54" height="920.688" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feTurbulence type="fractalNoise" baseFrequency="2.6111817359924316 2.6111817359924316" stitchTiles="stitch" numOctaves="3" result="noise" seed="5055" />
+<feColorMatrix in="noise" type="luminanceToAlpha" result="alphaNoise" />
+<feComponentTransfer in="alphaNoise" result="coloredNoise1">
+<feFuncA type="discrete" tableValues="1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 "/>
+</feComponentTransfer>
+<feComposite operator="in" in2="shape" in="coloredNoise1" result="noise1Clipped" />
+<feFlood flood-color="rgba(255, 255, 255, 0.2)" result="color1Flood" />
+<feComposite operator="in" in2="noise1Clipped" in="color1Flood" result="color1" />
+<feMerge result="effect1_noise_0_27">
+<feMergeNode in="shape" />
+<feMergeNode in="color1" />
+</feMerge>
+<feGaussianBlur stdDeviation="3" result="effect2_foregroundBlur_0_27"/>
+</filter>
+</defs>
+</svg>
