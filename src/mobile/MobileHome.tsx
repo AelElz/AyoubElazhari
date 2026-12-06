@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { CoolLink } from "@/components/CoolLink";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent as RPointerEvent } from "react";
-import { about, contactPrint, hero, nav, portrait, portraitLinks, services, site } from "@/content/site";
+import { about, contactPrint, cool, hero, nav, portrait, portraitLinks, services, site } from "@/content/site";
 import { media } from "@/lib/media";
 import { doneReturn, peekSpot } from "@/lib/returnSpot";
 import "./mobile.css";
@@ -378,8 +378,14 @@ export function MobileHome() {
               all projects <span aria-hidden>↗</span>
             </Link>
           </li>
+          <li style={vars({ "--i": MENU.length + 1 })}>
+            <Link href={cool.href} onClick={() => setMenu(false)}>
+              <span className="m-menu-n">{pad(MENU.length + 2)}</span>
+              {cool.label} <span aria-hidden>↗</span>
+            </Link>
+          </li>
         </ol>
-        <p className="m-menu-foot" style={vars({ "--i": MENU.length + 1 })}>
+        <p className="m-menu-foot" style={vars({ "--i": MENU.length + 2 })}>
           <a href={`mailto:${site.email}`}>{site.email}</a>
         </p>
       </nav>
