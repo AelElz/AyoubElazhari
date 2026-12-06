@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Environment, Lightformer } from "@react-three/drei";
 import * as THREE from "three";
+import { gsap } from "@/lib/gsap";
 import { createStarGeometries } from "./geometry";
 
 /*
@@ -19,6 +20,34 @@ const backOut = (t: number) => {
   const c = 1.70158;
   return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2);
 };
+
+/** Renders from the GSAP ticker, after Lenis, so the stars and the scroll share one frame. */
+function Driver() {
+  const advance = useThree((s) => s.advance);
+  useEffect(() => {
+    const tick = () => advance(performance.now() / 1000);
+    gsap.ticker.add(tick);
+    return () => gsap.ticker.remove(tick);
+  }, [advance]);
+  return null;
+}
+
+/** A soft white halo texture for the glowing stars. */
+function makeGlow() {
+  const c = document.createElement("canvas");
+  c.width = c.height = 256;
+  const g = c.getContext("2d")!;
+  const r = g.createRadialGradient(128, 128, 0, 128, 128, 128);
+  r.addColorStop(0, "rgba(255,255,255,0.9)");
+  r.addColorStop(0.22, "rgba(255,255,255,0.5)");
+  r.addColorStop(0.55, "rgba(255,255,255,0.12)");
+  r.addColorStop(1, "rgba(255,255,255,0)");
+  g.fillStyle = r;
+  g.fillRect(0, 0, 256, 256);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
 
 /** 1 world unit = 1 CSS pixel on the z = 0 plane (as on the home page). */
 function CameraRig() {
@@ -81,7 +110,19 @@ function Stars({ els }: { els: HTMLElement[] }) {
       }),
     [],
   );
+  const glow = useMemo(
+    () =>
+      new THREE.MeshBasicMaterial({
+        map: makeGlow(),
+        transparent: true,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+      }),
+    [],
+  );
+  const floats = useMemo(() => els.map((el) => el.hasAttribute("data-float")), [els]);
   const groups = useRef<(THREE.Group | null)[]>([]);
+  const halos = useRef<(THREE.Mesh | null)[]>([]);
   const pop = useRef(els.map(() => 0));
   const reduce = useMemo(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches, []);
 
@@ -99,15 +140,28 @@ function Stars({ els }: { els: HTMLElement[] }) {
       const R = r.width * 0.485 * Math.max(0.001, backOut(p));
       g.visible = p > 0.001 && r.bottom > -r.height && r.top < vh + r.height;
       if (!g.visible) return;
-      g.position.set(r.left + r.width / 2 - vw / 2, vh / 2 - (r.top + r.height / 2), 0);
+      const f = floats[i] && !reduce;
+      // floating stars drift on slow loops around their spot
+      const dx = f ? Math.cos(t * 0.5 + i * 1.3) * r.width * 0.18 : 0;
+      const dy = f ? Math.sin(t * 0.7 + i * 1.7) * r.width * 0.22 : 0;
+      g.position.set(r.left + r.width / 2 - vw / 2 + dx, vh / 2 - (r.top + r.height / 2) + dy, 0);
       g.scale.set(R, R, R);
       const dir = i % 2 ? 1 : -1;
-      const spin = reduce ? 0 : scroll * 0.045 * dir;
+      const spin = reduce ? 0 : scroll * 0.045 * dir + (f ? t * 12 * dir : 0);
+      const sway = f ? 0.55 : 0.04;
       g.rotation.set(
-        reduce ? 0 : state.pointer.y * 0.12 + Math.sin(t * 0.6 + i) * 0.04,
-        reduce ? 0 : state.pointer.x * 0.18 + Math.cos(t * 0.45 + i) * 0.05,
+        reduce ? 0 : state.pointer.y * 0.12 + Math.sin(t * 0.6 + i) * sway,
+        reduce ? 0 : state.pointer.x * 0.18 + Math.cos(t * 0.45 + i) * sway * 1.2,
         -(spin + (1 - p) * -140) * DEG,
       );
+      const h = halos.current[i];
+      if (h) {
+        h.visible = floats[i];
+        // the halo stays facing the camera and breathes
+        h.rotation.set(-g.rotation.x, -g.rotation.y, 0);
+        h.rotation.order = "YXZ";
+        h.scale.setScalar(4.6 + (reduce ? 0 : Math.sin(t * 1.4 + i) * 0.6));
+      }
     });
   });
 
@@ -115,6 +169,9 @@ function Stars({ els }: { els: HTMLElement[] }) {
     <>
       {els.map((el, i) => (
         <group key={i} ref={(g) => void (groups.current[i] = g)}>
+          <mesh ref={(m) => void (halos.current[i] = m)} material={glow} position={[0, 0, -0.6]} visible={false}>
+            <planeGeometry args={[1, 1]} />
+          </mesh>
           <mesh geometry={geo.body} material={body} />
           <mesh geometry={geo.ring} material={rim} />
         </group>
@@ -127,6 +184,7 @@ export default function CoolStars({ root }: { root: HTMLElement }) {
   const els = useMemo(() => [...root.querySelectorAll<HTMLElement>("[data-star]")], [root]);
   return (
     <Canvas
+      frameloop="never"
       flat
       dpr={[1, 1.75]}
       gl={{ antialias: true, alpha: true, stencil: false }}
@@ -135,6 +193,7 @@ export default function CoolStars({ root }: { root: HTMLElement }) {
       className="c-stars"
       style={{ position: "fixed", inset: 0, pointerEvents: "none" }}
     >
+      <Driver />
       <CameraRig />
       <ambientLight intensity={0.55} />
       <directionalLight position={[400, 900, 1400]} intensity={1.3} />

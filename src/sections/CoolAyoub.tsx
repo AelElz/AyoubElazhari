@@ -3,7 +3,9 @@
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import { cool, music, services, site } from "@/content/site";
+import Lenis from "lenis";
 import { BackHome } from "@/components/BackHome";
+import { gsap } from "@/lib/gsap";
 
 /*
  * "The cool Ayoub" (/the-cool-ayoub): the dark page behind the footer link.
@@ -13,9 +15,9 @@ import { BackHome } from "@/components/BackHome";
 const CoolStars = dynamic(() => import("@/three/CoolStars"), { ssr: false });
 
 /** A star spot: the chrome star (three/CoolStars.tsx) is drawn here; the flat star is the fallback without WebGL. */
-function Star({ className }: { className: string }) {
+function Star({ className, float }: { className: string; float?: boolean }) {
   return (
-    <span className={`c-star ${className}`} data-star aria-hidden>
+    <span className={`c-star ${className}`} data-star data-float={float ? "" : undefined} aria-hidden>
       <i />
     </span>
   );
@@ -42,7 +44,23 @@ export function CoolAyoub() {
     );
     el.querySelectorAll("[data-reveal], [data-star]").forEach((n) => io.observe(n));
 
-    return () => io.disconnect();
+    // Lenis smooth scrolling, as on the home page, driven by the GSAP ticker before the stars draw
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const lenis = new Lenis({
+      autoRaf: false,
+      lerp: reduce ? 1 : 0.085,
+      smoothWheel: !reduce,
+      wheelMultiplier: 0.9,
+      touchMultiplier: 1.2,
+    });
+    const raf = (time: number) => lenis.raf(time * 1000);
+    gsap.ticker.add(raf, false, true);
+
+    return () => {
+      io.disconnect();
+      gsap.ticker.remove(raf);
+      lenis.destroy();
+    };
   }, []);
 
   const mail = site.email ? `mailto:${site.email}` : site.socials[0]?.href;
@@ -195,6 +213,16 @@ export function CoolAyoub() {
       <footer className="c-end">
         <BackHome className="c-pill">← {site.shortName}</BackHome>
       </footer>
+
+      <div className="c-finale" aria-hidden>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="c-me" src="/images/cool/me-glow.webp" alt="" width={2000} height={1105} loading="lazy" decoding="async" />
+        <Star className="c-float c-float-1" float />
+        <Star className="c-float c-float-2" float />
+        <Star className="c-float c-float-3" float />
+        <Star className="c-float c-float-4" float />
+        <Star className="c-float c-float-5" float />
+      </div>
     </main>
   );
 }
