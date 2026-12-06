@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import Link from "next/link";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { MOBILE_DROP, store } from "@/lib/store";
 import { pos } from "@/lib/style";
@@ -62,6 +63,9 @@ export function Portrait() {
         .fromTo(q(".p-script"), { opacity: 0, y: 30 * m, filter: blur(14) }, {
           opacity: 1, y: 0, filter: blur(0), duration: 0.6, ease: "power3.out",
         }, 3.1)
+        .fromTo(q(".p-more"), { opacity: 0, y: 24 * m, filter: blur(10), pointerEvents: "none" }, {
+          opacity: 1, y: 0, filter: blur(0), pointerEvents: "auto", duration: 0.5, ease: "power3.out",
+        }, 3.3)
         .addLabel("projects", 3.9)
         .to({}, { duration: 0.3 }, "projects");
 
@@ -112,6 +116,12 @@ export function Portrait() {
           {portrait.script}
         </p>
       </div>
+
+      {/* under the ring of cards; capped to the bottom of the screen on short viewports */}
+      <Link className="p-more" href="/work">
+        {portrait.more}
+        <span className="p-more-icon" aria-hidden>↗</span>
+      </Link>
 
       {portraitLinks.map(({ slug, service }) => (
         <a key={slug} className="portrait-card-link" hidden href={`/work/${slug}`}

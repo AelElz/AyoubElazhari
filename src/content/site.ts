@@ -202,6 +202,8 @@ export const portrait = {
   script: "for a lasting impression.",
   primary: "Let’s work together",
   secondary: "More of my work",
+  /** button under the ring of project cards, links to /work */
+  more: "More projects",
   tags: ["Web", "Design", "Video", "Visuals"],
 };
 
