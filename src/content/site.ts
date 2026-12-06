@@ -50,7 +50,8 @@ export const cool = {
 };
 
 /** Music on the cool page: Leet Music, Velora, DJing. Text segments as in stories. */
-type MusicPhoto = { src: string; alt: string; w: number; h: number };
+/** `video`: a muted loop that plays in the photo's place (the photo is its poster). */
+type MusicPhoto = { src: string; alt: string; w: number; h: number; video?: string };
 type MusicLink = { label: string; href: string };
 const coolPhoto = (name: string, alt: string, w: number, h: number): MusicPhoto => ({
   src: `/images/cool/${name}.webp`,
@@ -142,7 +143,7 @@ export const music: {
         ],
       ],
       photos: [
-        coolPhoto("dj-mix", "A DJ set in front of a screen showing a fire.", 1800, 1013),
+        { ...coolPhoto("dj-mix", "A DJ set in front of a screen showing a fire.", 1800, 1013), video: "/media/cool/dj-mix.mp4" },
         coolPhoto("dj-decks", "A DJ at the decks under green light.", 480, 640),
         coolPhoto("dj-practice", "Practising a mix on a DJ controller.", 720, 1280),
       ],

@@ -176,7 +176,9 @@
 .c-ref:hover,
 .c-ep:hover { opacity: 0.6; }
 .c-photo { margin: 0; overflow: hidden; background: var(--line); }
-.c-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.c-photo img,
+.c-photo video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.c-photo video { pointer-events: none; }
 .c-gallery {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));

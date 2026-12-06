@@ -178,8 +178,22 @@ export function CoolAyoub() {
               <div className="c-gallery" data-count={ch.photos.length}>
                 {ch.photos.map((p) => (
                   <figure className="c-photo" key={p.src} data-reveal style={{ aspectRatio: `${p.w} / ${p.h}` }}>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={p.src} alt={p.alt} width={p.w} height={p.h} loading="lazy" decoding="async" />
+                    {p.video ? (
+                      <video
+                        src={p.video}
+                        poster={p.src}
+                        autoPlay
+                        muted
+                        loop
+                        playsInline
+                        disablePictureInPicture
+                        preload="metadata"
+                        aria-label={p.alt}
+                      />
+                    ) : (
+                      /* eslint-disable-next-line @next/next/no-img-element */
+                      <img src={p.src} alt={p.alt} width={p.w} height={p.h} loading="lazy" decoding="async" />
+                    )}
                   </figure>
                 ))}
               </div>
