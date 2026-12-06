@@ -183,7 +183,6 @@
   z-index: 0;
   width: var(--size);
   aspect-ratio: 150 / 143;
-  rotate: var(--turn, 0deg);
   pointer-events: none;
 }
 .c-star i {
@@ -197,6 +196,12 @@
   transition: scale 1.2s cubic-bezier(0.34, 1.56, 0.64, 1), rotate 1.4s var(--ease-apple);
 }
 .c-star.is-in i { scale: 1; rotate: 0deg; }
+/* with WebGL the chrome star is drawn on the canvas instead */
+.c-gl .c-star i { visibility: hidden; }
+.c-stars { z-index: 0; }
+.c-header { z-index: 2; }
+.c-wordmark > span:not(.c-star),
+.c-end { position: relative; z-index: 1; }
 .c-hero > :not(.c-star),
 .c-capable > :not(.c-star),
 .c-music > :not(.c-star),

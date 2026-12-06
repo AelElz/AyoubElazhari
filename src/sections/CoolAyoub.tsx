@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import dynamic from "next/dynamic";
+import { useEffect, useRef, useState } from "react";
 import { cool, music, services, site } from "@/content/site";
 import { BackHome } from "@/components/BackHome";
 
@@ -9,7 +10,9 @@ import { BackHome } from "@/components/BackHome";
  * A note to the visitor who read all the way down, what Ayoub can do (the six
  * services and their journeys), his music journey, then how to reach him.
  */
-/** The site's star: pops in as it scrolls into view, then turns with the scroll (like the glass stars). */
+const CoolStars = dynamic(() => import("@/three/CoolStars"), { ssr: false });
+
+/** A star spot: the chrome star (three/CoolStars.tsx) is drawn here; the flat star is the fallback without WebGL. */
 function Star({ className }: { className: string }) {
   return (
     <span className={`c-star ${className}`} data-star aria-hidden>
@@ -20,11 +23,13 @@ function Star({ className }: { className: string }) {
 
 export function CoolAyoub() {
   const root = useRef<HTMLElement>(null);
+  const [page, setPage] = useState<HTMLElement | null>(null);
 
   useEffect(() => {
     const el = root.current;
     if (!el) return;
     el.classList.add("c-js");
+    setPage(el);
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
@@ -37,33 +42,14 @@ export function CoolAyoub() {
     );
     el.querySelectorAll("[data-reveal], [data-star]").forEach((n) => io.observe(n));
 
-    // stars turn with the scroll, every other one the other way
-    const stars = [...el.querySelectorAll<HTMLElement>("[data-star]")];
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let raf = 0;
-    const turn = () => {
-      raf = 0;
-      const y = window.scrollY;
-      stars.forEach((s, i) => s.style.setProperty("--turn", `${(i % 2 ? 1 : -1) * y * 0.03}deg`));
-    };
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(turn);
-    };
-    if (!reduce) {
-      turn();
-      window.addEventListener("scroll", onScroll, { passive: true });
-    }
-    return () => {
-      io.disconnect();
-      window.removeEventListener("scroll", onScroll);
-      cancelAnimationFrame(raf);
-    };
+    return () => io.disconnect();
   }, []);
 
   const mail = site.email ? `mailto:${site.email}` : site.socials[0]?.href;
 
   return (
     <main className="c-page" ref={root}>
+      {page ? <CoolStars root={page} /> : null}
       <header className="c-header">
         <BackHome className="c-logo" label={`${site.name}, home`}>
           <span className="c-logo-star" aria-hidden />
