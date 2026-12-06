@@ -502,7 +502,7 @@ export function Intro() {
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src="/figma/f3-view-icon.svg" alt="" />
-                View project
+                Explore more
               </button>
             </article>
           ))}
