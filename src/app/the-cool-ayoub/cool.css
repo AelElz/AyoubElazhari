@@ -232,9 +232,25 @@
 }
 .c-star-word { position: relative; --size: 7.8vw; flex: none; }
 
-/* Finale: the glowing portrait at the very bottom, chrome stars floating around it */
-.c-finale { position: relative; width: 100%; aspect-ratio: 2000 / 1105; }
-.c-me { position: absolute; inset: 0; width: 100%; height: 100%; display: block; mix-blend-mode: screen; }
+/* Finale: pinned while you scroll. The name first, then the glowing portrait rises over it
+   and the aura and floating stars come in (src/sections/CoolFinale.tsx). */
+.c-finale { position: relative; height: 260svh; }
+.c-finale-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.c-finale .c-wordmark { position: absolute; left: 0; right: 0; top: 48%; margin: 0; translate: 0 -50%; }
+.c-me-box {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  z-index: 1;
+  width: min(100vw, calc(86svh * 2000 / 1105));
+  aspect-ratio: 2000 / 1105;
+  transform: translate3d(-50%, 55%, 0) scale(1.12);
+  transform-origin: 50% 100%;
+  opacity: 0;
+  will-change: transform, filter, opacity;
+}
+.c-me { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.c-aura { position: absolute; left: -15%; top: -25%; width: 130%; height: 125%; pointer-events: none; }
 .c-float { z-index: 1; }
 .c-float-1 { --size: 9vw; left: 17%; top: 14%; }
 .c-float-2 { --size: 6vw; left: 47%; top: 2%; }
@@ -282,15 +298,17 @@
   .c-star-capable,
   .c-star-music { top: 56px; }
   .c-star-contact { top: 80px; }
-  .c-finale { width: 150%; margin-left: -25%; }
-  .c-float-1 { --size: 13vw; left: 22%; top: 16%; }
-  .c-float-2 { --size: 9vw; left: 47%; top: 0; }
-  .c-float-3 { --size: 14vw; left: 66%; top: 16%; }
-  .c-float-4 { --size: 10vw; left: 21%; top: 52%; }
-  .c-float-5 { --size: 11vw; left: 70%; top: 56%; }
+  .c-me-box { width: 240vw; }
+  .c-finale .c-wordmark { top: 50%; }
+  .c-float-1 { --size: 12vw; left: 32%; top: 18%; }
+  .c-float-2 { --size: 8vw; left: 47%; top: 2%; }
+  .c-float-3 { --size: 13vw; left: 59%; top: 17%; }
+  .c-float-4 { --size: 9vw; left: 31%; top: 46%; }
+  .c-float-5 { --size: 10vw; left: 62%; top: 50%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .c-js [data-reveal] { opacity: 1; translate: none; filter: none; transition: none; }
   .c-star i { scale: 1; rotate: 0deg; transition: none; }
+  .c-me-box { transform: translate3d(-50%, 0, 0); opacity: 1; }
 }
