@@ -12,13 +12,15 @@ const pinyon = localFont({
 });
 
 /* Pirata One (SIL Open Font License, see src/fonts/PirataOne-OFL.txt): the gothic
-   lettering of the opening loader. preload so it is in before the loader starts. */
+   lettering of the desktop opening loader. */
 const pirata = localFont({
   src: "../fonts/PirataOne-Regular.ttf",
   weight: "400",
   style: "normal",
   variable: "--font-pirata",
   display: "block",
+  // desktop loader only: phones never show it, so it is not preloaded
+  preload: false,
 });
 
 export const metadata: Metadata = {
