@@ -195,6 +195,13 @@
 .c-gallery[data-count="5"] .c-photo:nth-child(3) { grid-column: 1 / -1; }
 .c-gallery[data-count="5"] .c-photo:nth-child(4) { grid-column: 2 / 7; }
 .c-gallery[data-count="5"] .c-photo:nth-child(5) { grid-column: 8 / 12; margin-top: 18vh; }
+.c-gallery[data-count="7"] .c-photo:nth-child(1) { grid-column: 1 / -1; }
+.c-gallery[data-count="7"] .c-photo:nth-child(2) { grid-column: 1 / 7; }
+.c-gallery[data-count="7"] .c-photo:nth-child(3) { grid-column: 7 / 13; margin-top: 18vh; }
+.c-gallery[data-count="7"] .c-photo:nth-child(4) { grid-column: 2 / 7; }
+.c-gallery[data-count="7"] .c-photo:nth-child(5) { grid-column: 7 / 12; margin-top: 14vh; }
+.c-gallery[data-count="7"] .c-photo:nth-child(6) { grid-column: 1 / 6; margin-top: 10vh; }
+.c-gallery[data-count="7"] .c-photo:nth-child(7) { grid-column: 6 / 13; }
 
 /* The star: the site's logo star, white. Pops in (like the glass stars), then turns with the scroll. */
 .c-hero,
