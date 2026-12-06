@@ -1,15 +1,12 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useState, type MouseEvent } from "react";
-import { createPortal } from "react-dom";
+import { useEffect, type MouseEvent } from "react";
+import { createRoot } from "react-dom/client";
 import { cool } from "@/content/site";
 import { store } from "@/lib/store";
 import type { WarpFrom } from "@/three/StarWarp";
-
-const StarWarp = dynamic(() => import("@/three/StarWarp"), { ssr: false });
 
 /** The footer's star on screen (desktop or phone footer, whichever is showing). */
 function footerStar(): HTMLElement | null {
@@ -22,11 +19,10 @@ function footerStar(): HTMLElement | null {
 
 /**
  * "the cool Ayoub": the star above the footer links turns to chrome, the page
- * blurs, and the star flies into the screen before the cool page opens.
+ * blurs, the star fills the screen, then shrinks onto the cool page's hero star.
  */
 export function CoolLink() {
   const router = useRouter();
-  const [from, setFrom] = useState<WarpFrom | null>(null);
 
   useEffect(() => {
     router.prefetch(cool.href);
@@ -47,7 +43,22 @@ export function CoolLink() {
     }
     e.preventDefault();
     store.lenis?.stop();
-    setFrom(f);
+    // its own root on <body>, so the star outlives the home page and lands on the cool page
+    void import("@/three/StarWarp").then(({ default: StarWarp }) => {
+      const host = document.createElement("div");
+      document.body.appendChild(host);
+      const root = createRoot(host);
+      root.render(
+        <StarWarp
+          from={f}
+          onCovered={() => router.push(cool.href)}
+          onDone={() => {
+            root.unmount();
+            host.remove();
+          }}
+        />,
+      );
+    });
   };
 
   return (
@@ -55,7 +66,6 @@ export function CoolLink() {
       <Link href={cool.href} onClick={onClick}>
         {cool.label}
       </Link>
-      {from ? createPortal(<StarWarp from={from} onDone={() => router.push(cool.href)} />, document.body) : null}
     </>
   );
 }

@@ -133,6 +133,13 @@ function Stars({ els }: { els: HTMLElement[] }) {
     els.forEach((el, i) => {
       const g = groups.current[i];
       if (!g) return;
+      // the footer's star is landing here (StarWarp): hold this one until it has
+      if (document.documentElement.dataset.warp && el.classList.contains("c-star-hero")) {
+        el.classList.add("is-in");
+        pop.current[i] = 1;
+        g.visible = false;
+        return;
+      }
       const target = el.classList.contains("is-in") ? 1 : 0;
       pop.current[i] = reduce ? target : THREE.MathUtils.clamp(pop.current[i] + (target ? dt / 1.2 : -dt), 0, 1);
       const p = pop.current[i];

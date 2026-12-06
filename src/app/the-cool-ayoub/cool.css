@@ -237,6 +237,8 @@
 .c-finale { position: relative; height: 260svh; }
 .c-finale-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
 .c-finale .c-wordmark { position: absolute; left: 0; right: 0; top: 48%; margin: 0; translate: 0 -50%; }
+/* the name sits over the portrait and turns black where it crosses the white */
+.c-finale .c-wordmark { z-index: 2; pointer-events: none; mix-blend-mode: difference; }
 .c-me-box {
   position: absolute;
   left: 50%;

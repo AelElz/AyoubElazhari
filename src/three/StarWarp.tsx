@@ -10,8 +10,9 @@ import { createStarGeometries } from "./geometry";
 /*
  * "The cool Ayoub" transition: the footer's white star turns to polished silver
  * as it flips (the loader's finish), the page blurs behind it, then the star
- * spins to the centre and grows until the camera flies through it into the
- * dark of the cool page.
+ * spins to the centre and grows over the whole screen. Behind it the cool page
+ * opens; the star shrinks back down and lands on that page's hero star.
+ * Runs in its own React root so it lives through the page change.
  */
 
 const FOV = 30;
@@ -21,7 +22,7 @@ const SILVER = new THREE.Color("#e4e4ea");
 const SILVER_RIM = new THREE.Color("#c4c5cc");
 
 export type WarpFrom = { x: number; y: number; w: number };
-type State = { flip: number; chrome: number; k: number; spin: number; grow: number };
+type State = { flip: number; chrome: number; k: number; spin: number; grow: number; to: WarpFrom | null; l: number };
 
 function CameraRig() {
   const camera = useThree((s) => s.camera) as THREE.PerspectiveCamera;
@@ -87,8 +88,13 @@ function Star({ from, S }: { from: WarpFrom; S: State }) {
 
   useFrame((state) => {
     const { width: vw, height: vh } = state.size;
-    const x = from.x + (vw / 2 - from.x) * S.k;
-    const y = from.y + (vh / 2 - from.y) * S.k;
+    let x = from.x + (vw / 2 - from.x) * S.k;
+    let y = from.y + (vh / 2 - from.y) * S.k;
+    // landing: from the centre onto the cool page's hero star
+    if (S.to) {
+      x = vw / 2 + (S.to.x - vw / 2) * S.l;
+      y = vh / 2 + (S.to.y - vh / 2) * S.l;
+    }
     const R = from.w * 0.485 * S.grow;
     g.current.position.set(x - vw / 2, vh / 2 - y, 0);
     g.current.scale.set(R, R, R);
@@ -115,11 +121,27 @@ function Star({ from, S }: { from: WarpFrom; S: State }) {
   );
 }
 
-export default function StarWarp({ from, onDone }: { from: WarpFrom; onDone: () => void }) {
+/** The cool page's hero star, once that page is on screen. */
+function heroStar(): WarpFrom | null {
+  const el = document.querySelector<HTMLElement>(".c-star-hero");
+  if (!el) return null;
+  const r = el.getBoundingClientRect();
+  return r.width ? { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width } : null;
+}
+
+export default function StarWarp({
+  from,
+  onCovered,
+  onDone,
+}: {
+  from: WarpFrom;
+  onCovered: () => void;
+  onDone: () => void;
+}) {
   const veil = useRef<HTMLDivElement>(null);
-  const S = useMemo<State>(() => ({ flip: 0, chrome: 0, k: 0, spin: 0, grow: 1 }), []);
-  const done = useRef(onDone);
-  done.current = onDone;
+  const S = useMemo<State>(() => ({ flip: 0, chrome: 0, k: 0, spin: 0, grow: 1, to: null, l: 0 }), []);
+  const cb = useRef({ onCovered, onDone });
+  cb.current = { onCovered, onDone };
 
   useEffect(() => {
     const v = { blur: 0, dark: 0 };
@@ -129,21 +151,55 @@ export default function StarWarp({ from, onDone }: { from: WarpFrom; onDone: () 
       const b = `blur(${v.blur.toFixed(1)}px)`;
       el.style.backdropFilter = b;
       el.style.setProperty("-webkit-backdrop-filter", b);
-      el.style.backgroundColor = `rgba(11, 11, 11, ${Math.min(1, v.blur / 16 * 0.45 + v.dark).toFixed(3)})`;
+      el.style.backgroundColor = `rgba(11, 11, 11, ${Math.min(1, (v.blur / 16) * 0.45 + v.dark).toFixed(3)})`;
     };
-    // big enough that the camera flies through the star
-    const big = (Math.max(window.innerWidth, window.innerHeight) * 5) / Math.max(20, from.w);
+    // big enough that the star's face covers the whole screen
+    const cover = (1.7 * Math.hypot(window.innerWidth, window.innerHeight)) / Math.max(20, from.w);
+    const html = document.documentElement;
+    let land: gsap.core.Timeline | null = null;
+    let wait = 0;
+
+    const arrive = () => {
+      const to = heroStar();
+      if (!to && wait++ < 180) return void requestAnimationFrame(arrive);
+      S.to = to ?? { x: window.innerWidth / 2, y: window.innerHeight / 2, w: from.w };
+      v.blur = 0;
+      land = gsap.timeline({
+        onUpdate: paint,
+        onComplete: () => {
+          delete html.dataset.warp;
+          cb.current.onDone();
+        },
+      });
+      land
+        .to(S, { grow: S.to.w / from.w, duration: 1.5, ease: "expo.out" }, 0)
+        .to(S, { l: 1, duration: 1.5, ease: "power3.out" }, 0)
+        .to(S, { spin: 1080, duration: 1.5, ease: "power3.out" }, 0)
+        .to(v, { dark: 0, duration: 0.9, ease: "power2.out" }, 0.25);
+    };
+
     const tl = gsap.timeline({ onUpdate: paint });
     tl.to(v, { blur: 16, duration: 1.2, ease: "power2.out" }, 0)
       .to(S, { flip: Math.PI * 2, duration: 1.5, ease: "power3.inOut" }, 0)
       .to(S, { chrome: 1, duration: 1.1, ease: "power2.inOut" }, 0.2)
       .to(S, { k: 1, duration: 1.1, ease: "power3.inOut" }, 1.15)
-      .to(S, { spin: 540, duration: 1.7, ease: "power2.in" }, 1.25)
-      .to(S, { grow: big, duration: 1.3, ease: "expo.in" }, 1.65)
-      .to(v, { dark: 1, duration: 0.45, ease: "power1.in" }, 2.55)
-      .call(() => done.current(), [], 3.0);
+      .to(S, { spin: 540, duration: 1.45, ease: "power2.in" }, 1.25)
+      .to(S, { grow: cover, duration: 1.1, ease: "expo.in" }, 1.6)
+      .to(v, { dark: 1, duration: 0.4, ease: "power1.in" }, 2.3)
+      .call(
+        () => {
+          // the star holds the screen: open the cool page behind it, then land
+          html.dataset.warp = "on";
+          cb.current.onCovered();
+          requestAnimationFrame(arrive);
+        },
+        [],
+        2.72,
+      );
     return () => {
       tl.kill();
+      land?.kill();
+      delete html.dataset.warp;
     };
   }, [S, from.w]);
 
