@@ -18,6 +18,10 @@ function Text({ parts }: { parts: Segment[] }) {
       {parts.map((part, i) =>
         typeof part === "string" ? (
           part
+        ) : part.href.startsWith("/") ? (
+          <Link key={i} className="s-ref" href={part.href}>
+            {part.b}
+          </Link>
         ) : (
           <a key={i} className="s-ref" href={part.href} target="_blank" rel="noreferrer">
             {part.b}
@@ -73,7 +77,7 @@ export function Story({ story }: { story: StoryData }) {
         <Photo photo={story.cover} className="s-cover" />
         <div className="s-hero-copy">
           <p className="s-kicker" data-reveal>
-            Story {story.number} — {story.date}
+            Story {story.number} — {story.meta}
           </p>
           <h1 className="s-title" data-reveal>
             {story.title} <span className="script">{story.script}</span>
@@ -106,27 +110,31 @@ export function Story({ story }: { story: StoryData }) {
         </section>
       ))}
 
-      <section className="s-film" aria-labelledby="s-film-title">
-        <div className="s-film-copy" data-reveal>
-          <h2 id="s-film-title">
-            The <span className="script">film</span>
-          </h2>
-          <p className="s-film-meta">
-            {story.film.title}, {story.film.meta}
-          </p>
-          <Link className="w-cta" href={story.film.href}>
-            {story.film.cta}
-            <span className="w-cta-icon" aria-hidden>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/figma/f5-btn-arrow.svg" alt="" />
-            </span>
+      {story.films.map((film, k) => (
+        <section className="s-film" key={film.href + film.title} aria-label={film.title}>
+          <div className="s-film-copy" data-reveal>
+            {k === 0 ? (
+              <h2>
+                The <span className="script">{story.films.length > 1 ? "films" : "film"}</span>
+              </h2>
+            ) : null}
+            <p className="s-film-meta">
+              {film.title}, {film.meta}
+            </p>
+            <Link className="w-cta" href={film.href}>
+              {film.cta}
+              <span className="w-cta-icon" aria-hidden>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/figma/f5-btn-arrow.svg" alt="" />
+              </span>
+            </Link>
+          </div>
+          <Link className="s-film-poster" href={film.href} aria-label={film.cta} data-reveal>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={film.poster} alt="" loading="lazy" decoding="async" />
           </Link>
-        </div>
-        <Link className="s-film-poster" href={story.film.href} aria-label={story.film.cta} data-reveal>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={story.film.poster} alt="" loading="lazy" decoding="async" />
-        </Link>
-      </section>
+        </section>
+      ))}
 
       <footer className="s-end">
         <BackHome className="w-home">← {site.shortName}</BackHome>

@@ -160,3 +160,7 @@
 @media (prefers-reduced-motion: reduce) {
   .s-js [data-reveal] { opacity: 1; translate: none; filter: none; transition: none; }
 }
+
+/* a story with more than one film: the next ones follow closely */
+.s-film + .s-film { padding-top: clamp(40px, 8vh, 90px); }
+@media (max-width: 767px) { .s-film + .s-film { padding-top: 48px; } }
