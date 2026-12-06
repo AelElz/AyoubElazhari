@@ -173,6 +173,55 @@
 .c-gallery[data-count="4"] .c-photo:nth-child(3) { grid-column: 1 / -1; }
 .c-gallery[data-count="4"] .c-photo:nth-child(4) { grid-column: 8 / 12; }
 
+/* The star: the site's logo star, white. Pops in (like the glass stars), then turns with the scroll. */
+.c-hero,
+.c-capable,
+.c-music,
+.c-contact { position: relative; }
+.c-star {
+  position: absolute;
+  z-index: 0;
+  width: var(--size);
+  aspect-ratio: 150 / 143;
+  rotate: var(--turn, 0deg);
+  pointer-events: none;
+}
+.c-star i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #fff;
+  mask: url("/figma/f1-logo-star.svg") center / contain no-repeat;
+  scale: 0;
+  rotate: 140deg;
+  transition: scale 1.2s cubic-bezier(0.34, 1.56, 0.64, 1), rotate 1.4s var(--ease-apple);
+}
+.c-star.is-in i { scale: 1; rotate: 0deg; }
+.c-hero > :not(.c-star),
+.c-capable > :not(.c-star),
+.c-music > :not(.c-star),
+.c-contact > :not(.c-star) { position: relative; z-index: 1; }
+.c-star-hero { --size: clamp(140px, 22vw, 420px); right: var(--pad); top: 14%; }
+.c-star-capable { --size: clamp(60px, 7vw, 130px); right: var(--pad); top: clamp(60px, 12vh, 160px); }
+.c-star-music { --size: clamp(60px, 7vw, 130px); right: var(--pad); top: clamp(90px, 18vh, 220px); }
+.c-star-contact { --size: clamp(90px, 12vw, 230px); right: var(--pad); top: clamp(90px, 18vh, 220px); }
+
+/* The footer's wordmark, with a star at each end */
+.c-wordmark {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25vw;
+  margin: clamp(80px, 14vh, 160px) 0 0;
+  padding: 0 var(--pad);
+  font-size: 10.4vw;
+  font-weight: 700;
+  line-height: 0.82;
+  letter-spacing: -0.06em;
+  white-space: nowrap;
+}
+.c-star-word { position: relative; --size: 7.8vw; flex: none; }
+
 /* Contact */
 .c-contact { padding: clamp(90px, 18vh, 220px) var(--pad) 0; }
 .c-lead {
@@ -209,8 +258,13 @@
   .c-gallery { grid-template-columns: 1fr; gap: 14px; }
   .c-gallery .c-photo { grid-column: 1 / -1 !important; margin-top: 0 !important; }
   .c-chapter { padding-bottom: 48px; }
+  .c-star-hero { --size: 110px; top: 2%; }
+  .c-star-capable,
+  .c-star-music { top: 56px; }
+  .c-star-contact { top: 80px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .c-js [data-reveal] { opacity: 1; translate: none; filter: none; transition: none; }
+  .c-star i { scale: 1; rotate: 0deg; transition: none; }
 }

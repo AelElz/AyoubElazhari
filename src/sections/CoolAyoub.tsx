@@ -9,6 +9,15 @@ import { BackHome } from "@/components/BackHome";
  * A note to the visitor who read all the way down, what Ayoub can do (the six
  * services and their journeys), his music journey, then how to reach him.
  */
+/** The site's star: pops in as it scrolls into view, then turns with the scroll (like the glass stars). */
+function Star({ className }: { className: string }) {
+  return (
+    <span className={`c-star ${className}`} data-star aria-hidden>
+      <i />
+    </span>
+  );
+}
+
 export function CoolAyoub() {
   const root = useRef<HTMLElement>(null);
 
@@ -26,8 +35,29 @@ export function CoolAyoub() {
       },
       { rootMargin: "0px 0px -10% 0px" },
     );
-    el.querySelectorAll("[data-reveal]").forEach((n) => io.observe(n));
-    return () => io.disconnect();
+    el.querySelectorAll("[data-reveal], [data-star]").forEach((n) => io.observe(n));
+
+    // stars turn with the scroll, every other one the other way
+    const stars = [...el.querySelectorAll<HTMLElement>("[data-star]")];
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let raf = 0;
+    const turn = () => {
+      raf = 0;
+      const y = window.scrollY;
+      stars.forEach((s, i) => s.style.setProperty("--turn", `${(i % 2 ? 1 : -1) * y * 0.03}deg`));
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(turn);
+    };
+    if (!reduce) {
+      turn();
+      window.addEventListener("scroll", onScroll, { passive: true });
+    }
+    return () => {
+      io.disconnect();
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(raf);
+    };
   }, []);
 
   const mail = site.email ? `mailto:${site.email}` : site.socials[0]?.href;
@@ -43,6 +73,7 @@ export function CoolAyoub() {
       </header>
 
       <section className="c-hero">
+        <Star className="c-star-hero" />
         <h1 className="c-title" data-reveal>
           {cool.title} <span className="script">{cool.script}</span>
         </h1>
@@ -56,6 +87,7 @@ export function CoolAyoub() {
       </section>
 
       <section className="c-capable" aria-labelledby="c-capable-title">
+        <Star className="c-star-capable" />
         <h2 className="c-capable-title" id="c-capable-title" data-reveal>
           {cool.capable}
         </h2>
@@ -83,6 +115,7 @@ export function CoolAyoub() {
       </section>
 
       <section className="c-music" aria-labelledby="c-music-title">
+        <Star className="c-star-music" />
         <h2 className="c-capable-title" id="c-music-title" data-reveal>
           {music.title} <span className="script">{music.script}</span>
         </h2>
@@ -137,7 +170,9 @@ export function CoolAyoub() {
         </ol>
       </section>
 
-      <section className="c-contact" data-reveal>
+      <section className="c-contact">
+        <Star className="c-star-contact" />
+        <div data-reveal>
         <p className="c-lead">
           Some ideas deserve to become <span className="script">real</span>. Let’s build yours.
         </p>
@@ -162,7 +197,14 @@ export function CoolAyoub() {
             </li>
           ))}
         </ul>
+        </div>
       </section>
+
+      <p className="c-wordmark" aria-label={site.name}>
+        <Star className="c-star-word" />
+        <span aria-hidden>{site.shortName}</span>
+        <Star className="c-star-word" />
+      </p>
 
       <footer className="c-end">
         <BackHome className="c-pill">← {site.shortName}</BackHome>
