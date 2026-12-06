@@ -34,17 +34,80 @@ const PROJECTS = portraitLinks.map((p, i) => ({
 
 const MENU = nav.map((n) => ({ ...n, id: `m-${n.target}` }));
 
+/** The opening intro plays once per visit (not again after client-side navigation). */
+let introPlayed = false;
+/** How long the intro runs (matches the CSS timeline in mobile.css). */
+const INTRO_MS = 4150;
+const NAME = site.name.split(" ");
+const NAME_LEN = NAME.join("").length;
+
+/** Page position of an element, ignoring CSS transforms (the hero lines are mid-animation). */
+function layoutCenter(n: HTMLElement) {
+  let x = 0;
+  let y = 0;
+  for (let e: HTMLElement | null = n; e; e = e.offsetParent as HTMLElement | null) {
+    x += e.offsetLeft;
+    y += e.offsetTop;
+  }
+  return { x: x + n.offsetWidth / 2, y: y + n.offsetHeight / 2, w: n.offsetWidth };
+}
+
 export function MobileHome() {
   const root = useRef<HTMLElement>(null);
   const header = useRef<HTMLElement>(null);
   const video = useRef<HTMLVideoElement>(null);
   const track = useRef<HTMLDivElement>(null);
   const sheetEl = useRef<HTMLElement>(null);
+  const loaderStar = useRef<HTMLSpanElement>(null);
+
+  // The intro is in the server HTML, so it covers the page from the very first paint.
+  const [intro] = useState(() => !introPlayed);
+  const [loader, setLoader] = useState(intro);
 
   const [active, setActive] = useState(0);
   const [sheet, setSheet] = useState<number | null>(null);
   const [shown, setShown] = useState(0); // service shown in the sheet (kept while it slides away)
   const [menu, setMenu] = useState(false);
+
+  /*
+   * Opening intro (CSS timeline in mobile.css): a silver star turns in on black,
+   * the name engraves around it, then the black lifts and the star flies to its
+   * spot beside "ideas". JS only aims the flight and holds the scroll.
+   */
+  useEffect(() => {
+    if (!intro) return;
+    const html = document.documentElement;
+    const skip = !window.matchMedia(PHONE).matches || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (skip) {
+      introPlayed = true;
+      setLoader(false);
+      return;
+    }
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    window.scrollTo(0, 0);
+    html.classList.add("m-intro");
+    const aim = () => {
+      const star = loaderStar.current;
+      const target = root.current?.querySelector<HTMLElement>(".m-hero-star");
+      if (!star || !target) return;
+      const t = layoutCenter(target);
+      star.style.setProperty("--tx", `${(t.x - window.innerWidth / 2).toFixed(1)}px`);
+      star.style.setProperty("--ty", `${(t.y - window.innerHeight / 2).toFixed(1)}px`);
+      star.style.setProperty("--ts", (t.w / star.offsetWidth).toFixed(3));
+    };
+    aim();
+    // the script font can change the line widths: aim again once it is in
+    document.fonts?.ready.then(aim);
+    const done = window.setTimeout(() => {
+      introPlayed = true;
+      html.classList.remove("m-intro");
+      setLoader(false);
+    }, INTRO_MS);
+    return () => {
+      window.clearTimeout(done);
+      html.classList.remove("m-intro");
+    };
+  }, [intro]);
 
   /* Scroll lock while the menu or the sheet is open. */
   useEffect(() => {
@@ -234,7 +297,33 @@ export function MobileHome() {
   const next = services[(shown + 1) % services.length];
 
   return (
-    <main className="m-home" ref={root}>
+    <main className={`m-home${intro ? " has-intro" : ""}`} ref={root}>
+      {loader && (
+        <div className="m-loader" aria-hidden>
+          <span className="m-lblack" />
+          <p className="m-lword">
+            {NAME.map((word, w) => {
+              const before = NAME.slice(0, w).join("").length;
+              return (
+                <span key={word} className="m-lw">
+                  {word.split("").map((ch, i) => (
+                    <span key={i} className="m-lch" style={vars({ "--c": Math.abs(before + i - (NAME_LEN - 1) / 2) })}>
+                      {ch}
+                    </span>
+                  ))}
+                </span>
+              );
+            })}
+          </p>
+          <span className="m-lstar" ref={loaderStar}>
+            <span className="m-lstar-flip">
+              <span className="m-lstar-metal" />
+              <span className="m-lstar-white" />
+            </span>
+          </span>
+        </div>
+      )}
+
       {/* ── Header ── */}
       <header className="m-header" ref={header}>
         <button className="m-logo" onClick={() => go("m-top")} aria-label={`${site.name}, back to top`}>
@@ -312,9 +401,6 @@ export function MobileHome() {
               <img src="/figma/f1-arrow-btn.svg" alt="" width={16} height={16} />
             </button>
           </div>
-          <span className="m-cue m-in" style={vars({ "--i": 7 })} aria-hidden>
-            scroll
-          </span>
         </section>
 
         <section className="m-about" id="m-about" aria-labelledby="m-about-title">
