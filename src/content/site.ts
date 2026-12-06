@@ -76,8 +76,8 @@ export const contactPrint = {
 export const services: Service[] = [
   {
     n: "01",
-    title: "Web Development",
-    desc: "Fast, responsive websites built around your goals.",
+    title: "Software Engineering",
+    desc: "Reliable software, from low-level systems to fast, responsive web apps.",
     preview: "/media/work/ui-ux/devorise-2.jpg",
     journey: [
       {
@@ -85,12 +85,12 @@ export const services: Service[] = [
         text: "At 1337 Coding School (42 Network) I learned to build from the ground up: low-level systems first, then DevOps infrastructure.",
       },
       {
-        label: "Real sites",
+        label: "Real projects",
         text: "I took that into real websites for studios, agencies and schools: CreaNova, Devorise Media, Beyondex and Écoles Belges au Maroc.",
       },
       {
         label: "Today",
-        text: "I build fast, responsive sites with Next.js, React and WebGL. This portfolio is one of them.",
+        text: "I build software that holds up, from systems code to fast web apps with Next.js, React and WebGL. This portfolio is one of them.",
       },
     ],
   },
