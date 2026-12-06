@@ -5,6 +5,7 @@ import { gsap, useGSAP } from "@/lib/gsap";
 import { measureViewport, scrollToTarget, store, whenGLReady } from "@/lib/store";
 import { pos, s } from "@/lib/style";
 import { about, hero, services } from "@/content/site";
+import { returnPending } from "@/lib/returnSpot";
 
 /*
  * Section 1: one pinned stage that plays Figma Frames 1 → 2 → 3 → 6 → 7 on scroll.
@@ -102,7 +103,8 @@ export function Intro() {
           .from(q(".hero-cta .glass-btn"), { opacity: 0, duration: 0.8, ease: "power2.out" }, at + 0.5);
 
       const stage = root.current!;
-      const withLoader = !loaderPlayed && !reduce;
+      // no loader when coming back from a project page: the page jumps straight to where it was
+      const withLoader = !loaderPlayed && !reduce && !returnPending();
       const intro = gsap.timeline({ paused: true });
 
       if (withLoader) {

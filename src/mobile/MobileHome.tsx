@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent as RPointerEvent } from "react";
 import { about, contactPrint, hero, nav, portrait, portraitLinks, services, site } from "@/content/site";
 import { media } from "@/lib/media";
+import { doneReturn, peekSpot } from "@/lib/returnSpot";
 import "./mobile.css";
 
 /*
@@ -61,13 +62,29 @@ export function MobileHome() {
   const loaderStar = useRef<HTMLSpanElement>(null);
 
   // The intro is in the server HTML, so it covers the page from the very first paint.
-  const [intro] = useState(() => !introPlayed);
+  const [intro, setIntro] = useState(() => !introPlayed);
   const [loader, setLoader] = useState(intro);
 
   const [active, setActive] = useState(0);
   const [sheet, setSheet] = useState<number | null>(null);
   const [shown, setShown] = useState(0); // service shown in the sheet (kept while it slides away)
   const [menu, setMenu] = useState(false);
+
+  /* Back from a project page: no intro, straight to the spot the visitor left from. */
+  useEffect(() => {
+    if (!window.matchMedia(PHONE).matches) return;
+    const spot = peekSpot();
+    if (!spot) return;
+    introPlayed = true;
+    setIntro(false);
+    setLoader(false);
+    const raf = requestAnimationFrame(() => {
+      const y = spot.w === window.innerWidth ? spot.y : (document.getElementById("m-projects")?.offsetTop ?? 0);
+      window.scrollTo({ top: y, behavior: "instant" });
+      doneReturn();
+    });
+    return () => cancelAnimationFrame(raf);
+  }, []);
 
   /*
    * Opening intro (CSS timeline in mobile.css): a silver star turns in on black,

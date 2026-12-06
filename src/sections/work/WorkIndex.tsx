@@ -1,9 +1,9 @@
 "use client";
 
-import Link from "next/link";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { gsap } from "@/lib/gsap";
 import { site } from "@/content/site";
+import { BackHome } from "@/components/BackHome";
 import { workCategories as CATS, workPage, type ImageItem, type VideoItem, type WorkCategory, type WorkItem } from "@/content/work";
 
 type Media = VideoItem | ImageItem;
@@ -334,11 +334,11 @@ export function WorkIndex() {
     <div className="work-page" ref={root} data-intro="wait">
       <div className="w-stage" ref={stage}>
         <header className="w-header">
-          <Link className="w-logo" href="/" aria-label={`${site.name}, home`}>
+          <BackHome className="w-logo" label={`${site.name}, home`}>
             <span className="w-logo-star" aria-hidden />
             <span>{workPage.back}</span>
-          </Link>
-          <Link className="w-home" href="/">Back home</Link>
+          </BackHome>
+          <BackHome className="w-home">Back home</BackHome>
         </header>
 
         <main className="w-main">

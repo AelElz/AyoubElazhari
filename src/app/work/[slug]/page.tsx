@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { portraitLinks, site } from "@/content/site";
+import { BackHome } from "@/components/BackHome";
 
 export default async function WorkDetail({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -8,7 +9,7 @@ export default async function WorkDetail({ params }: { params: Promise<{ slug: s
   const { service } = item;
   return (
     <main className="work-detail">
-      <a href="/">← {site.shortName}</a>
+      <BackHome>← {site.shortName}</BackHome>
       <article>
         <h1>{service.title}</h1>
         <p>{service.desc}</p>

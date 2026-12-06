@@ -146,7 +146,7 @@ export function Portrait() {
       </Link>
 
       {portraitLinks.map(({ slug, service }) => (
-        <a key={slug} className="portrait-card-link" hidden href={`/work/${slug}`}
+        <Link key={slug} className="portrait-card-link" hidden href={`/work/${slug}`}
           aria-label={service.title} title={service.title} />
       ))}
     </section>

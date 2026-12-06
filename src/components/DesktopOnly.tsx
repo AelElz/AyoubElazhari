@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type ComponentType } from "react";
+import { watchLeavingHome } from "@/lib/returnSpot";
 
 /*
  * Phones get their own light page (src/mobile). The desktop scene (WebGL,
@@ -13,6 +14,9 @@ const QUERY = "(min-width: 768px)";
 export function DesktopOnly() {
   const [Desktop, setDesktop] = useState<ComponentType | null>(null);
   const [wide, setWide] = useState(false);
+
+  // (mounted on the home page at every width) remember the spot when a /work link is followed
+  useEffect(() => watchLeavingHome(), []);
 
   useEffect(() => {
     const mq = window.matchMedia(QUERY);

@@ -23,7 +23,7 @@ function getVeil() {
 }
 
 /** Finish every scrubbed ScrollTrigger animation at the current scroll position. */
-function settleScroll() {
+export function settleScroll() {
   ScrollTrigger.update();
   ScrollTrigger.getAll().forEach((st) => {
     const tween = st.getTween(); // false when the trigger has no scrub catching up
