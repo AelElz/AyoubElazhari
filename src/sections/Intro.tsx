@@ -177,6 +177,7 @@ export function Intro() {
         keys.current = K;
         const stage = root.current!;
         const cards = q(".card");
+        const unfilter = () => gsap.set(cards, { filter: "none" });
         const work = q(".work-group")[0] as HTMLElement;
         work.inert = true;
         gsap.set(store.star, { ...K.hero });
@@ -235,6 +236,8 @@ export function Intro() {
           }, 3.4)
           .fromTo(cards, { opacity: 0, y: 140 * m, filter: blur(16) }, {
             opacity: 1, y: 0, filter: blur(0), duration: 0.9, stagger: 0.08, ease: "power3.out",
+            // Safari can stop painting the text of a card left with a filter: drop it at rest
+            onComplete: unfilter,
           }, 3.5)
           .fromTo(q(".round-btn"), { opacity: 0, scale: reduce ? 1 : 0.7 }, {
             opacity: 1, scale: 1, duration: 0.6, stagger: 0.1, ease: "back.out(2)",
@@ -249,7 +252,11 @@ export function Intro() {
 
         // ── Frame 3 → 7: the cards step back, the white page rises, the star centres.
         // (The side panel is not on the scroll path: it opens only when a card is clicked.)
-        tl.to(cards, { opacity: 0, scale: reduce ? 1 : 0.94, filter: blur(12), duration: 0.6, stagger: 0.04, ease: "power2.in" }, 7.2)
+        tl.fromTo(cards, { opacity: 1, scale: 1, filter: blur(0) }, {
+          opacity: 0, scale: reduce ? 1 : 0.94, filter: blur(12), duration: 0.6, stagger: 0.04, ease: "power2.in",
+          immediateRender: false,
+          onReverseComplete: unfilter,
+        }, 7.2)
           .to(q(".work-title, .round-btn"), { opacity: 0, filter: blur(12), duration: 0.6, ease: "power2.in" }, 7.2)
           .to(store.star, { ...K.center, duration: 1.4, ease: "power3.inOut" }, 7.3)
           // Prepare the white portrait stage as the print covers the canvas.
