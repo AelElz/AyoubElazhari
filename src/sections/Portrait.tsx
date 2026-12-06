@@ -63,11 +63,33 @@ export function Portrait() {
         .fromTo(q(".p-script"), { opacity: 0, y: 30 * m, filter: blur(14) }, {
           opacity: 1, y: 0, filter: blur(0), duration: 0.6, ease: "power3.out",
         }, 3.1)
-        .fromTo(q(".p-more"), { opacity: 0, y: 24 * m, filter: blur(10), pointerEvents: "none" }, {
-          opacity: 1, y: 0, filter: blur(0), pointerEvents: "auto", duration: 0.5, ease: "power3.out",
-        }, 3.3)
         .addLabel("projects", 3.9)
         .to({}, { duration: 0.3 }, "projects");
+
+      // "More projects" sits on the chest, below the ring. It comes out of a blur as it
+      // scrolls into view (after the pin on desktop; on phones the chest is already on
+      // screen during the pin, so it joins the end of the pinned timeline instead).
+      const more = q(".p-more")[0] as HTMLElement | undefined;
+      if (more) {
+        const from = { opacity: 0, y: 70 * m, scale: reduce ? 1 : 0.92, filter: blur(24), pointerEvents: "none" };
+        const to = { opacity: 1, y: 0, scale: 1, filter: blur(0), pointerEvents: "auto" };
+        if (window.matchMedia("(max-width: 767px)").matches) {
+          tl.fromTo(more, from, { ...to, duration: 0.6, ease: "power2.out" }, 3.3);
+        } else {
+          gsap.fromTo(more, from, {
+            ...to,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: more,
+              pinnedContainer: section,
+              start: "top 98%",
+              end: "top 72%",
+              scrub: reduce ? true : 0.8,
+              invalidateOnRefresh: true,
+            },
+          });
+        }
+      }
 
       store.scrollTargets.portrait = () => tl.scrollTrigger!.labelToScroll("ring");
       store.scrollTargets.projects = () => tl.scrollTrigger!.labelToScroll("projects");
@@ -117,7 +139,7 @@ export function Portrait() {
         </p>
       </div>
 
-      {/* under the ring of cards; capped to the bottom of the screen on short viewports */}
+      {/* on the chest, below the ring of cards; blurs in on scroll */}
       <Link className="p-more" href="/work">
         {portrait.more}
         <span className="p-more-icon" aria-hidden>↗</span>

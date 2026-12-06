@@ -1240,7 +1240,8 @@ main:has(.stage.ready) .contact-print { margin-top: -100svh; }
   right: 0;
   margin-inline: auto;
   width: max-content;
-  top: min(calc(1350 * var(--w)), calc(100svh - 96px));
+  /* chest, just under the ring of cards */
+  top: calc(1430 * var(--w));
   z-index: 2;
   display: inline-flex;
   align-items: center;
@@ -1288,7 +1289,7 @@ main:has(.stage.ready) .contact-print { margin-top: -100svh; }
 }
 @media (max-width: 767px) {
   .p-more {
-    top: min(calc(1420 * var(--w)), calc(100svh - 88px));
+    top: calc(1640 * var(--w));
     height: 50px;
     font-size: 16px;
     padding-left: 24px;
