@@ -1643,3 +1643,7 @@ main:has(.stage.ready) .contact-print { margin-top: -100svh; }
   backdrop-filter: blur(calc(var(--veil) * 30px)) saturate(calc(1 - var(--veil) * 0.25));
   background: rgb(18 18 18 / calc(var(--veil) * 0.28));
 }
+
+/* "the cool Ayoub" transition (src/three/StarWarp.tsx) */
+.star-warp { position: fixed; inset: 0; z-index: 9999; }
+.star-warp-veil { position: absolute; inset: 0; }

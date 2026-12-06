@@ -4,8 +4,8 @@ import { useRef } from "react";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { jumpToTarget } from "@/lib/pageCut";
 import { store } from "@/lib/store";
-import Link from "next/link";
-import { cool, nav, site } from "@/content/site";
+import { CoolLink } from "@/components/CoolLink";
+import { nav, site } from "@/content/site";
 
 /** Section 3: dark glass footer that sits over the feet of the portrait. */
 export function Footer() {
@@ -117,7 +117,7 @@ export function Footer() {
                 {n.label}
               </button>
             ))}
-          <Link href={cool.href}>{cool.label}</Link>
+          <CoolLink />
         </nav>
       </div>
     </footer>
