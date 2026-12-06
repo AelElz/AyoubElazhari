@@ -74,10 +74,11 @@ export const music: {
       title: "Velora",
       text: [
         [
-          "With the team we created Velora, a live session concept inspired by ",
+          "With the team we created Velora, an intimate live music series curated by Leet Music and inspired by ",
           { b: "Tiny Desk", href: "https://www.youtube.com/@nprmusic" },
-          ": artists playing live, close up, in an intimate space.",
+          ". Every performance is treated like a whispered story: artists slow down, strip back and play from the heart.",
         ],
+        ["It’s not a show. It’s not a stage. It’s a space where music breathes."],
       ],
       links: {
         title: "The episodes",
@@ -89,9 +90,10 @@ export const music: {
         ],
       },
       photos: [
-        coolPhoto("velora-logo", "The Velora logo: a ring with a four-point star, on green.", 1080, 1080),
+        coolPhoto("velora-poster", "The Velora poster: What is Velora?, with two photos of the musicians in green and cream.", 844, 1500),
         coolPhoto("velora-bass", "A bass player in the Velora session room.", 1800, 1013),
         coolPhoto("velora-band", "The band playing a Velora session, with the Velora and Leet Music titles.", 1800, 1013),
+        coolPhoto("velora-logo", "The Velora logo: a ring with a four-point star, on green.", 1080, 1080),
         coolPhoto("velora-hoodie", "A green hoodie with the Velora logo embroidered on the back.", 736, 1104),
       ],
     },
