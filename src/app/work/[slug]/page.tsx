@@ -1,9 +1,26 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { portraitLinks, site } from "@/content/site";
+import { stories } from "@/content/stories";
 import { BackHome } from "@/components/BackHome";
+import { Story } from "@/sections/work/Story";
+import "../work.css";
+import "../story.css";
 
-export default async function WorkDetail({ params }: { params: Promise<{ slug: string }> }) {
+type Props = { params: Promise<{ slug: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
+  const story = stories.find((s) => s.slug === slug);
+  if (!story) return {};
+  return { title: `${story.title} ${story.script} — ${site.name}`, description: story.intro };
+}
+
+export default async function WorkDetail({ params }: Props) {
+  const { slug } = await params;
+  const story = stories.find((s) => s.slug === slug);
+  if (story) return <Story story={story} />;
+
   const item = portraitLinks.find((entry) => entry.slug === slug);
   if (!item) notFound();
   const { service } = item;
