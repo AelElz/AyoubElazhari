@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, type MouseEvent } from "react";
+import { useEffect, useRef, type MouseEvent } from "react";
 import { createRoot } from "react-dom/client";
 import { cool } from "@/content/site";
 import { store } from "@/lib/store";
@@ -23,9 +23,23 @@ function footerStar(): HTMLElement | null {
  */
 export function CoolLink() {
   const router = useRouter();
+  const link = useRef<HTMLAnchorElement>(null);
 
   useEffect(() => {
     router.prefetch(cool.href);
+    // load the 3D star early, once the link is close, so the tap starts at once
+    const el = link.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        io.disconnect();
+        void import("@/three/StarWarp");
+      },
+      { rootMargin: "900px 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
   }, [router]);
 
   const onClick = (e: MouseEvent<HTMLAnchorElement>) => {
@@ -36,7 +50,6 @@ export function CoolLink() {
     if (star) {
       const r = star.getBoundingClientRect();
       f = { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width };
-      star.style.visibility = "hidden";
     } else {
       const r = e.currentTarget.getBoundingClientRect();
       f = { x: r.left + r.width / 2, y: r.top - 60, w: 80 };
@@ -51,6 +64,8 @@ export function CoolLink() {
       root.render(
         <StarWarp
           from={f}
+          // the 3D star is drawn over it: hide the flat one
+          onReady={() => star && (star.style.visibility = "hidden")}
           onCovered={() => router.push(cool.href)}
           onDone={() => {
             root.unmount();
@@ -63,7 +78,7 @@ export function CoolLink() {
 
   return (
     <>
-      <Link href={cool.href} onClick={onClick}>
+      <Link href={cool.href} onClick={onClick} ref={link}>
         {cool.label}
       </Link>
     </>
