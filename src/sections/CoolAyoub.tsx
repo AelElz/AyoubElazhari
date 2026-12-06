@@ -1,13 +1,13 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { cool, services, site } from "@/content/site";
+import { cool, music, services, site } from "@/content/site";
 import { BackHome } from "@/components/BackHome";
 
 /*
  * "The cool Ayoub" (/the-cool-ayoub): the dark page behind the footer link.
  * A note to the visitor who read all the way down, what Ayoub can do (the six
- * services and their journeys), then how to reach him.
+ * services and their journeys), his music journey, then how to reach him.
  */
 export function CoolAyoub() {
   const root = useRef<HTMLElement>(null);
@@ -77,6 +77,61 @@ export function CoolAyoub() {
                   </li>
                 ))}
               </ul>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="c-music" aria-labelledby="c-music-title">
+        <h2 className="c-capable-title" id="c-music-title" data-reveal>
+          {music.title} <span className="script">{music.script}</span>
+        </h2>
+        <ol className="c-list">
+          {music.chapters.map((ch) => (
+            <li className="c-chapter" key={ch.n}>
+              <div className="c-item c-item-music" data-reveal>
+                <span className="c-n" aria-hidden>
+                  {ch.n}
+                </span>
+                <div className="c-head">
+                  <h3>{ch.title}</h3>
+                  {ch.text.map((parts, k) => (
+                    <p key={k}>
+                      {parts.map((part, i) =>
+                        typeof part === "string" ? (
+                          part
+                        ) : (
+                          <a key={i} className="c-ref" href={part.href} target="_blank" rel="noreferrer">
+                            {part.b}
+                            <span aria-hidden> ↗</span>
+                          </a>
+                        ),
+                      )}
+                    </p>
+                  ))}
+                </div>
+                {ch.links ? (
+                  <ul className="c-steps" aria-label={ch.links.title}>
+                    {ch.links.items.map((l) => (
+                      <li key={l.href}>
+                        <a className="c-ep" href={l.href} target="_blank" rel="noreferrer">
+                          {l.label} <span aria-hidden>↗</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <span aria-hidden />
+                )}
+              </div>
+              <div className="c-gallery" data-count={ch.photos.length}>
+                {ch.photos.map((p) => (
+                  <figure className="c-photo" key={p.src} data-reveal style={{ aspectRatio: `${p.w} / ${p.h}` }}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={p.src} alt={p.alt} width={p.w} height={p.h} loading="lazy" decoding="async" />
+                  </figure>
+                ))}
+              </div>
             </li>
           ))}
         </ol>

@@ -31,6 +31,87 @@ export const cool = {
   cta: "Let’s work together",
 };
 
+/** Music on the cool page: Leet Music, Velora, DJing. Text segments as in stories. */
+type MusicPhoto = { src: string; alt: string; w: number; h: number };
+type MusicLink = { label: string; href: string };
+const coolPhoto = (name: string, alt: string, w: number, h: number): MusicPhoto => ({
+  src: `/images/cool/${name}.webp`,
+  alt,
+  w,
+  h,
+});
+
+export const music: {
+  title: string;
+  script: string;
+  chapters: {
+    n: string;
+    title: string;
+    text: (string | { b: string; href: string })[][];
+    links?: { title: string; items: MusicLink[] };
+    photos: MusicPhoto[];
+  }[];
+} = {
+  title: "My music",
+  script: "journey",
+  chapters: [
+    {
+      n: "01",
+      title: "Leet Music",
+      text: [
+        [
+          "My journey in music started at Leet Music. With my team, I managed music events: from sessions in the studio to live nights where people come together around music.",
+        ],
+      ],
+      photos: [
+        coolPhoto("leet-crowd", "A crowd cheering in front of a singer at a night music event.", 1800, 1200),
+        coolPhoto("studio", "The music studio, with a mixing desk, a microphone and speakers.", 478, 850),
+        coolPhoto("dj-controller", "Hands on a DJ controller in the studio.", 478, 850),
+      ],
+    },
+    {
+      n: "02",
+      title: "Velora",
+      text: [
+        [
+          "With the team we created Velora, a live session concept inspired by ",
+          { b: "Tiny Desk", href: "https://www.youtube.com/@nprmusic" },
+          ": artists playing live, close up, in an intimate space.",
+        ],
+      ],
+      links: {
+        title: "The episodes",
+        items: [
+          { label: "Velora EP 1", href: "https://www.instagram.com/p/DMVZJF-sgaj/" },
+          { label: "Velora EP 2", href: "https://www.instagram.com/p/DMk7aMUs-cK/" },
+          { label: "Velora EP 3", href: "https://www.instagram.com/p/DNOHwpSMwrs/" },
+          { label: "Velora EP 4", href: "https://www.instagram.com/p/DRP_7D5jIge/" },
+        ],
+      },
+      photos: [
+        coolPhoto("velora-logo", "The Velora logo: a ring with a four-point star, on green.", 1080, 1080),
+        coolPhoto("velora-bass", "A bass player in the Velora session room.", 1800, 1013),
+        coolPhoto("velora-band", "The band playing a Velora session, with the Velora and Leet Music titles.", 1800, 1013),
+        coolPhoto("velora-hoodie", "A green hoodie with the Velora logo embroidered on the back.", 736, 1104),
+      ],
+    },
+    {
+      n: "03",
+      title: "DJing & mixing",
+      text: [
+        [
+          "And my passion: DJing. Mixing good music together, finding the track that flows into the next one, and keeping the room moving.",
+        ],
+      ],
+      photos: [
+        coolPhoto("dj-mix", "A DJ set in front of a screen showing a fire.", 1800, 1013),
+        coolPhoto("dj-decks", "A DJ at the decks under green light.", 480, 640),
+        coolPhoto("dj-practice", "Practising a mix on a DJ controller.", 720, 1280),
+      ],
+    },
+  ],
+};
+
 export const nav = [
   { label: "about", target: "about" },
   { label: "work", target: "work" },
