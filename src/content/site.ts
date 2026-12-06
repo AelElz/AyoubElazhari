@@ -17,6 +17,20 @@ export const site = {
   ] as { label: string; handle: string; href: string }[],
 };
 
+/** "The cool Ayoub": footer link to the dark page for visitors who read all the way down. */
+export const cool = {
+  label: "the cool Ayoub",
+  href: "/the-cool-ayoub",
+  title: "The cool",
+  script: "Ayoub",
+  message: [
+    "I’m impressed you got all the way here. That means you’re interested in my portfolio, and that’s fine: I’m interested in knowing you too, when it comes to business.",
+    "Let’s dive into the cool Ayoub and what he’s capable of doing.",
+  ],
+  capable: "What I’m capable of",
+  cta: "Let’s work together",
+};
+
 export const nav = [
   { label: "about", target: "about" },
   { label: "work", target: "work" },

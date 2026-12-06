@@ -70,7 +70,7 @@ export function watchLeavingHome() {
     const a = (e.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
     if (!a) return;
     const url = new URL(a.href, location.href);
-    if (url.origin === location.origin && url.pathname.startsWith("/work")) saveSpot();
+    if (url.origin === location.origin && /^\/(work|the-cool-ayoub)/.test(url.pathname)) saveSpot();
   };
   document.addEventListener("click", onClick, true);
   return () => document.removeEventListener("click", onClick, true);

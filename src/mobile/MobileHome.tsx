@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent as RPointerEvent } from "react";
-import { about, contactPrint, hero, nav, portrait, portraitLinks, services, site } from "@/content/site";
+import { about, contactPrint, cool, hero, nav, portrait, portraitLinks, services, site } from "@/content/site";
 import { media } from "@/lib/media";
 import { doneReturn, peekSpot } from "@/lib/returnSpot";
 import "./mobile.css";
@@ -582,6 +582,7 @@ export function MobileHome() {
           <nav aria-label="Footer">
             <button onClick={() => go("m-about")}>about</button>
             <button onClick={() => go("m-work")}>work</button>
+            <Link href={cool.href}>{cool.label}</Link>
           </nav>
         </div>
       </footer>
