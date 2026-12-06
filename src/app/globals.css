@@ -830,27 +830,107 @@ main:has(.stage.ready) .contact-print { margin-top: -100svh; }
 }
 .panel-num {
   font-weight: 700;
-  font-size: calc(340 * var(--s));
+  font-size: calc(190 * var(--s));
   line-height: 1;
   letter-spacing: -0.045em;
-  margin-left: calc(-18 * var(--s));
+  margin-left: calc(-10 * var(--s));
 }
 .panel-title {
   margin-top: calc(6 * var(--s));
   font-weight: 700;
-  font-size: calc(104 * var(--s));
+  font-size: calc(88 * var(--s));
   line-height: 0.98;
   letter-spacing: -0.035em;
   text-wrap: balance;
 }
 .panel-desc {
-  margin-top: calc(34 * var(--s));
+  margin-top: calc(22 * var(--s));
   font-weight: 300;
-  font-size: calc(44 * var(--s));
+  font-size: calc(36 * var(--s));
   line-height: 1.2;
   letter-spacing: -0.025em;
   text-wrap: pretty;
   max-width: calc(700 * var(--s));
+}
+/* "My journey" in the side panel: scrolls on its own when the text runs long */
+.panel-journey {
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: calc(44 * var(--s)) calc(-12 * var(--s)) calc(36 * var(--s));
+  padding: 0 calc(12 * var(--s));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 40px), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 40px), transparent);
+}
+.journey-head {
+  font-size: max(11px, calc(22 * var(--s)));
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.55;
+}
+.journey-steps {
+  list-style: none;
+  margin-top: calc(22 * var(--s));
+  display: grid;
+  gap: calc(26 * var(--s));
+}
+.journey-step {
+  display: grid;
+  gap: calc(6 * var(--s));
+  padding-left: calc(26 * var(--s));
+  border-left: 1px solid rgba(255, 255, 255, 0.22);
+}
+.journey-label {
+  font-weight: 600;
+  font-size: max(14px, calc(28 * var(--s)));
+  letter-spacing: -0.015em;
+}
+.journey-text {
+  font-weight: 300;
+  font-size: max(14px, calc(28 * var(--s)));
+  line-height: 1.38;
+  letter-spacing: -0.01em;
+  opacity: 0.78;
+  text-wrap: pretty;
+  max-width: calc(680 * var(--s));
+}
+.journey-photos {
+  margin-top: calc(34 * var(--s));
+  padding-bottom: 40px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: calc(14 * var(--s));
+}
+.journey-photo {
+  aspect-ratio: 4 / 5;
+  border-radius: calc(18 * var(--s));
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.06);
+}
+.journey-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.journey-photo.is-empty {
+  display: grid;
+  place-items: center;
+  border: 1px dashed rgba(255, 255, 255, 0.3);
+  font-size: max(11px, calc(20 * var(--s)));
+  opacity: 0.6;
+}
+.swap-fade {
+  animation: swap-fade 0.6s var(--ease-apple) both;
+}
+@keyframes swap-fade {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
 }
 /* click outside the panel to close it; also blocks the work view while it is open */
 .panel-scrim {
@@ -966,6 +1046,33 @@ main:has(.stage.ready) .contact-print { margin-top: -100svh; }
   .panel-desc {
     font-size: calc(58 * var(--s));
     max-width: none;
+  }
+  /* the whole sheet scrolls on mobile, so the journey just flows */
+  .panel-journey {
+    flex: none;
+    overflow: visible;
+    -webkit-mask-image: none;
+    mask-image: none;
+    margin-top: calc(60 * var(--s));
+  }
+  .journey-head {
+    font-size: calc(36 * var(--s));
+  }
+  .journey-label,
+  .journey-text {
+    font-size: max(14px, calc(46 * var(--s)));
+  }
+  .journey-steps {
+    gap: calc(40 * var(--s));
+  }
+  .journey-step {
+    padding-left: calc(36 * var(--s));
+  }
+  .journey-text {
+    max-width: none;
+  }
+  .journey-photos {
+    padding-bottom: 0;
   }
   .panel-go {
     width: calc(180 * var(--s));

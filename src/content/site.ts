@@ -57,6 +57,11 @@ export type Service = {
   desc: string;
   /** Image shown on the left when the card opens into the side panel. */
   preview: string;
+  /** "My journey" in this track, shown in the side panel as short steps. */
+  journey: { label: string; text: string }[];
+  /** Event photos for this track (put files in public/images/journey/).
+   *  Empty: the photo row is hidden on the live site (dev shows empty slots). */
+  photos?: { src: string; alt: string; caption?: string }[];
 };
 
 export const contactPrint = {
@@ -74,36 +79,120 @@ export const services: Service[] = [
     title: "Web Development",
     desc: "Fast, responsive websites built around your goals.",
     preview: "/media/work/ui-ux/devorise-2.jpg",
+    journey: [
+      {
+        label: "The base",
+        text: "At 1337 Coding School (42 Network) I learned to build from the ground up: low-level systems first, then DevOps infrastructure.",
+      },
+      {
+        label: "Real sites",
+        text: "I took that into real websites for studios, agencies and schools: CreaNova, Devorise Media, Beyondex and Écoles Belges au Maroc.",
+      },
+      {
+        label: "Today",
+        text: "I build fast, responsive sites with Next.js, React and WebGL. This portfolio is one of them.",
+      },
+    ],
   },
   {
     n: "02",
     title: "Web Design",
     desc: "Distinctive websites that look great on every screen.",
     preview: "/media/work/ui-ux/creanova-1.jpg",
+    journey: [
+      {
+        label: "The eye",
+        text: "My sense for design comes from years of editing and creative direction: deciding what people should look at first.",
+      },
+      {
+        label: "On the web",
+        text: "I brought that to websites: a studio site for CreaNova, an agency site for Devorise Media, and Beyondex.",
+      },
+      {
+        label: "Today",
+        text: "Every site starts with how it should feel. Then I make sure it holds up on every screen.",
+      },
+    ],
   },
   {
     n: "03",
     title: "UI/UX Design",
     desc: "Thoughtful interfaces that make every interaction feel simple.",
     preview: "/media/work/ui-ux/weego-1.jpg",
+    journey: [
+      {
+        label: "Where it meets",
+        text: "UI/UX is where my two sides meet: the designer who cares how it feels, and the engineer who knows how it works.",
+      },
+      {
+        label: "Weego",
+        text: "For Weego, a transit app, I designed the landing page that explains the product in a few clear steps.",
+      },
+      {
+        label: "Today",
+        text: "Because I also write the code, I design screens that can really be built, with nothing lost on the way.",
+      },
+    ],
   },
   {
     n: "04",
     title: "Graphic Design",
     desc: "Eye-catching visuals that give your business a recognizable style.",
     preview: "/media/work/design/design-1.jpg",
+    journey: [
+      {
+        label: "First impression",
+        text: "Graphic design is how a brand says hello. I learned to make that moment simple and easy to remember.",
+      },
+      {
+        label: "Brands",
+        text: "I built the brand identity board for FIKRA Studio and designed LinkedIn carousels for Claro.",
+      },
+      {
+        label: "Today",
+        text: "I keep visuals clear and consistent, so people know a brand before they read its name.",
+      },
+    ],
   },
   {
     n: "05",
     title: "Video Editing",
     desc: "Turning raw footage into stories worth watching.",
     preview: "/media/work/editing/ocp.jpg",
+    journey: [
+      {
+        label: "The start",
+        text: "Video is at the heart of my +4 years in the creative industry, working with clients like OCP Group, Hilton Hotels and Cleverlytics.",
+      },
+      {
+        label: "On the timeline",
+        text: "I cut a corporate film for OCP Group, a teaser for Hack The Box, and event films like UM6P’s Escape the Building.",
+      },
+      {
+        label: "Behind the camera",
+        text: "I also direct and shoot: the short film Fikra and a sustainability brand film for Hackmycom.",
+      },
+    ],
   },
   {
     n: "06",
     title: "Social Media Management",
     desc: "Content planning, creation, and community engagement that keep your audience connected.",
     preview: "/images/work/devorise-media.png",
+    journey: [
+      {
+        label: "All in one",
+        text: "Social media is where all my tracks meet: design, motion and editing, on a steady schedule.",
+      },
+      {
+        label: "Content",
+        text: "I made vertical content for Ardingly British School, product explainers for Cora Intelligence and brand intros for Devorise.",
+      },
+      {
+        label: "Today",
+        text: "I plan the content, make it, and keep the conversation going so the audience stays close.",
+      },
+    ],
   },
 ];
 

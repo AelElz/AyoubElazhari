@@ -542,6 +542,36 @@ export function Intro() {
               {service.desc}
             </span>
           </p>
+          <div className="panel-journey panel-anim">
+            <div key={service.n} className="swap-fade">
+              <p className="journey-head">My journey</p>
+              <ol className="journey-steps">
+                {service.journey.map((step) => (
+                  <li key={step.label} className="journey-step">
+                    <span className="journey-label">{step.label}</span>
+                    <span className="journey-text">{step.text}</span>
+                  </li>
+                ))}
+              </ol>
+              {(service.photos?.length || process.env.NODE_ENV !== "production") && (
+                <div className="journey-photos">
+                  {service.photos?.length
+                    ? service.photos.map((ph) => (
+                        <figure key={ph.src} className="journey-photo">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img src={ph.src} alt={ph.alt} loading="lazy" />
+                          {ph.caption && <figcaption>{ph.caption}</figcaption>}
+                        </figure>
+                      ))
+                    : [0, 1, 2].map((k) => (
+                        <div key={k} className="journey-photo is-empty" aria-hidden>
+                          Event photo
+                        </div>
+                      ))}
+                </div>
+              )}
+            </div>
+          </div>
           <div className="panel-foot panel-anim">
             <button className="panel-back" onClick={() => closePanel()}>
               <span className="panel-back-icon" aria-hidden>
