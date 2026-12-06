@@ -33,9 +33,10 @@ const DESKTOP: Keys = {
   work: { x: 321.7, y: 504.7, size: 473.4, rot: 0 },
   panel: { x: 1818.7, y: 978.7, size: 423.7, rot: 14.35 },
   center: { x: 959.7, y: 624.7, size: 473.4, rot: 0 },
-  lastCard: { x: 1719, y: 495, w: 489, h: 520 },
+  lastCard: { x: 1187, y: 495, w: 489, h: 520 },
   step: 532,
-  steps: 3,
+  // to the last card fully in view (05 and 06 side by side, like 01 and 02 at the start)
+  steps: services.length - 2,
 };
 
 // On phones the hero block is scaled 0.84 around (997, 540); the star follows it.
