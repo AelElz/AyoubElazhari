@@ -813,7 +813,6 @@ main:has(.stage.ready) .contact-print { margin-top: -100svh; }
   right: 0;
   width: calc(873 * var(--s));
   height: 100svh;
-  border-radius: calc(42 * var(--s)) 0 0 calc(42 * var(--s));
   background: rgba(46, 46, 46, 0.82);
   -webkit-backdrop-filter: blur(36px) saturate(130%);
   backdrop-filter: blur(36px) saturate(130%);
@@ -868,8 +867,7 @@ main:has(.stage.ready) .contact-print { margin-top: -100svh; }
 .journey-head {
   font-size: max(11px, calc(22 * var(--s)));
   font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: -0.02em;
   opacity: 0.55;
 }
 .journey-steps {
@@ -1026,8 +1024,7 @@ main:has(.stage.ready) .contact-print { margin-top: -100svh; }
   gap: calc(18 * var(--s));
   font-size: max(11px, calc(22 * var(--s)));
   font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  letter-spacing: -0.02em;
   opacity: 0.7;
 }
 .stage-rule {
@@ -1417,8 +1414,7 @@ main:has(.stage.ready) .contact-print { margin-top: -100svh; }
 .footer-contact li { display: flex; flex-direction: column; gap: calc(6 * var(--w)); }
 .footer-contact-label {
   font-size: max(11px, calc(16 * var(--w)));
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: -0.02em;
   color: rgba(255, 255, 255, 0.55);
 }
 .footer-contact a {

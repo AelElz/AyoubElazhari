@@ -342,7 +342,7 @@ export function Intro() {
     const f = (n: number) => `${Math.max(0, n).toFixed(2)}px`;
     const radius = parseFloat(getComputedStyle(card).borderTopLeftRadius) || 0;
     const fromClip = `inset(${f(c.top - T)} ${f(L + p.width - c.right)} ${f(T + p.height - c.bottom)} ${f(c.left - L)} round ${radius.toFixed(2)}px)`;
-    const toClip = `inset(0px 0px 0px 0px round ${((store.mobile ? 56 : 42) * store.s).toFixed(2)}px)`;
+    const toClip = "inset(0px 0px 0px 0px round 0px)";
 
     gsap.set(q(".panel, .journey-stage, .panel-scrim"), { visibility: "visible" });
     group.setAttribute("inert", "");

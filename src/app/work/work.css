@@ -203,7 +203,7 @@ video.w-card-media { opacity: 0; transition: opacity 0.5s var(--ease-apple); }
   color: #fff;
   text-align: left;
 }
-.w-card-n { grid-column: 1 / -1; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; opacity: 0.7; }
+.w-card-n { grid-column: 1 / -1; font-size: 12px; font-weight: 600; letter-spacing: -0.02em; opacity: 0.7; }
 .w-card-title {
   font-size: clamp(18px, 1.6vw, 30px);
   font-weight: 700;
@@ -226,8 +226,8 @@ video.w-card-media { opacity: 0; transition: opacity 0.5s var(--ease-apple); }
 .ca-hud {
   position: absolute;
   z-index: 1;
-  font: 600 max(8px, 3.4cqw) / 1 ui-monospace, "SF Mono", Menlo, monospace;
-  letter-spacing: 0.04em;
+  font: 600 max(8px, 3.4cqw) / 1 var(--font-sans);
+  letter-spacing: -0.02em;
   color: #fffd;
 }
 
@@ -351,7 +351,7 @@ video.w-card-media { opacity: 0; transition: opacity 0.5s var(--ease-apple); }
   left: 0;
   top: 50%;
   transform: translateY(-50%);
-  font: 600 max(6px, 2.4cqw) / 1 ui-monospace, Menlo, monospace;
+  font: 600 max(6px, 2.4cqw) / 1 var(--font-sans);
   font-style: normal;
   color: #fff6;
   padding-left: 1cqw;
@@ -400,7 +400,7 @@ video.w-card-media { opacity: 0; transition: opacity 0.5s var(--ease-apple); }
 .ca-graph-head {
   display: flex;
   justify-content: space-between;
-  font: 600 max(7px, 3cqw) / 1 ui-monospace, Menlo, monospace;
+  font: 600 max(7px, 3cqw) / 1 var(--font-sans);
   color: #fffa;
 }
 .ca-plot { position: absolute; left: 3cqw; right: 3cqw; bottom: 3cqw; top: 8cqw; }
@@ -527,7 +527,7 @@ video.w-card-media { opacity: 0; transition: opacity 0.5s var(--ease-apple); }
 .wg-back span { transition: transform 0.45s var(--ease-apple); }
 .wg-back:is(:hover, :focus-visible) { background: #fff; color: #000; }
 .wg-back:hover span { transform: translateX(-3px); }
-.wg-count { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; opacity: 0.6; }
+.wg-count { font-size: 13px; font-weight: 600; letter-spacing: -0.02em; opacity: 0.6; }
 .wg-head { max-width: 1400px; margin: clamp(28px, 7vh, 90px) auto clamp(24px, 5vh, 56px); }
 .wg-head h2 {
   margin: 0;
@@ -685,8 +685,7 @@ video.w-card-media { opacity: 0; transition: opacity 0.5s var(--ease-apple); }
 .w-placeholder-text {
   font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: -0.02em;
   color: #ffffff70;
 }
 .w-card-face .w-placeholder { padding-bottom: 22%; }
