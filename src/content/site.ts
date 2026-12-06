@@ -77,40 +77,40 @@ export const services: Service[] = [
   {
     n: "01",
     title: "Software Engineering",
-    desc: "Reliable software, from low-level systems to fast, responsive web apps.",
+    desc: "Complex systems, from low-level C to ERP and CRM platforms.",
     preview: "/media/work/ui-ux/devorise-2.jpg",
     journey: [
       {
-        label: "The base",
-        text: "At 1337 Coding School (42 Network) I learned to build from the ground up: low-level systems first, then DevOps infrastructure.",
+        label: "1337, from scratch",
+        text: "At 1337 Coding School (42 Network) I built hard things with no shortcuts, in C and C++: a raycasting 3D engine (Cub3D), a multithreaded concurrency system and an IRC server (ft_irc).",
       },
       {
-        label: "Real projects",
-        text: "I took that into real websites for studios, agencies and schools: CreaNova, Devorise Media, Beyondex and Écoles Belges au Maroc.",
+        label: "Systems & infrastructure",
+        text: "Then I went deeper: a hardened Debian server, and a containerized infrastructure stack with Docker Compose, each service isolated and secure.",
       },
       {
-        label: "Today",
-        text: "I build software that holds up, from systems code to fast web apps with Next.js, React and WebGL. This portfolio is one of them.",
+        label: "ERP & CRM",
+        text: "Today I build full business software: ERP systems like CreaNova ERP, and CRMs that bring clients, sales and operations into one place.",
       },
     ],
   },
   {
     n: "02",
-    title: "Web Design",
-    desc: "Distinctive websites that look great on every screen.",
+    title: "Web Development",
+    desc: "Fast, responsive websites built around your goals.",
     preview: "/media/work/ui-ux/creanova-1.jpg",
     journey: [
       {
-        label: "The eye",
-        text: "My sense for design comes from years of editing and creative direction: deciding what people should look at first.",
+        label: "First sites",
+        text: "I started with websites for studios and agencies: CreaNova, Devorise Media and Beyondex.",
       },
       {
-        label: "On the web",
-        text: "I brought that to websites: a studio site for CreaNova, an agency site for Devorise Media, and Beyondex.",
+        label: "Real clients",
+        text: "Then came schools and businesses: Écoles Belges au Maroc, Claro Digital Services and the GeoDispatch landing page.",
       },
       {
         label: "Today",
-        text: "Every site starts with how it should feel. Then I make sure it holds up on every screen.",
+        text: "I build fast, responsive sites with Next.js, React and WebGL, designed and coded by the same hands. This portfolio is one of them.",
       },
     ],
   },

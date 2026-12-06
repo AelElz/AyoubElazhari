@@ -1002,23 +1002,97 @@ main:has(.stage.ready) .contact-print { margin-top: -100svh; }
 .panel-go:active {
   transform: scale(0.94);
 }
-.preview {
+/* "My journey" stage: the left side while the panel is open */
+.journey-stage {
   position: absolute;
-  left: calc(var(--ax) + 73 * var(--s));
-  top: calc(var(--ay) + 259 * var(--s));
-  width: calc(900 * var(--s));
-  height: calc(562 * var(--s));
-  border-radius: calc(24 * var(--s));
-  overflow: hidden;
-  box-shadow:
-    0 50px 120px -40px rgba(0, 0, 0, 0.7),
-    0 0 0 1px rgba(255, 255, 255, 0.14);
+  inset: 0 calc(873 * var(--s)) 0 0;
+  display: flex;
+  align-items: center;
+  padding: max(calc(40 * var(--s)), calc(132 * var(--hs))) calc(90 * var(--s)) calc(64 * var(--s))
+    calc(var(--ax) + 110 * var(--s));
+  background: linear-gradient(90deg, rgba(14, 14, 14, 0.72), rgba(14, 14, 14, 0.5) 75%, rgba(14, 14, 14, 0.3));
+  -webkit-backdrop-filter: blur(28px) saturate(120%);
+  backdrop-filter: blur(28px) saturate(120%);
+  pointer-events: none;
   visibility: hidden;
 }
-.preview img {
+.stage-inner {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  max-width: calc(860 * var(--s));
+}
+.stage-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: calc(18 * var(--s));
+  font-size: max(11px, calc(22 * var(--s)));
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+.stage-rule {
+  width: calc(64 * var(--s));
+  height: 1px;
+  background: currentColor;
+}
+.stage-title {
+  margin-top: calc(18 * var(--s));
+  font-weight: 700;
+  font-size: calc(132 * var(--s));
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+}
+.stage-title .script {
+  font-weight: 400;
+  font-size: 1.22em;
+  letter-spacing: 0;
+  margin-left: 0.04em;
+}
+.stage-steps {
+  list-style: none;
+  margin-top: calc(38 * var(--s));
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+}
+.stage-step {
+  display: grid;
+  grid-template-columns: calc(150 * var(--s)) 1fr;
+  align-items: baseline;
+  padding: calc(22 * var(--s)) 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+}
+.stage-n {
+  font-weight: 700;
+  font-size: calc(76 * var(--s));
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  color: transparent;
+  -webkit-text-stroke: max(1px, calc(2 * var(--s))) rgba(255, 255, 255, 0.85);
+}
+.stage-copy {
+  display: grid;
+  gap: calc(8 * var(--s));
+}
+.stage-label {
+  font-weight: 700;
+  font-size: calc(40 * var(--s));
+  letter-spacing: -0.025em;
+}
+.stage-text {
+  font-weight: 300;
+  font-size: max(14px, calc(27 * var(--s)));
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  opacity: 0.82;
+  text-wrap: pretty;
+}
+/* desktop: the story lives on the stage; the panel keeps a copy for screen readers */
+.panel-story {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 @media (max-width: 767px) {
   .panel {
@@ -1026,7 +1100,7 @@ main:has(.stage.ready) .contact-print { margin-top: -100svh; }
     bottom: 0;
     left: 0;
     width: 100vw;
-    height: 60svh;
+    height: 80svh;
     border-radius: calc(56 * var(--s)) calc(56 * var(--s)) 0 0;
   }
   .panel-inner {
@@ -1084,12 +1158,17 @@ main:has(.stage.ready) .contact-print { margin-top: -100svh; }
     font-size: max(15px, calc(50 * var(--s)));
     gap: calc(22 * var(--s));
   }
-  .preview {
-    left: calc(50vw - 530 * var(--s));
-    top: calc(6svh + 48px);
-    width: calc(1060 * var(--s));
-    height: min(calc(662 * var(--s)), max(0px, calc(34svh - 56px)));
-    border-radius: calc(36 * var(--s));
+  /* no room for a stage on phones: the story flows inside the sheet */
+  .journey-stage {
+    display: none;
+  }
+  .panel-story {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
   }
 }
 

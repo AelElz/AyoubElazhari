@@ -265,7 +265,7 @@ export function Intro() {
           if (panelTl.current) {
             panelTl.current.kill();
             panelTl.current = null;
-            gsap.set(q(".panel, .preview, .panel-scrim"), { visibility: "hidden" });
+            gsap.set(q(".panel, .journey-stage, .panel-scrim"), { visibility: "hidden" });
             gsap.set(q(".work-group"), { clearProps: "opacity,filter,scale" });
             (q(".work-group")[0] as HTMLElement | undefined)?.removeAttribute("inert");
             gsap.set(store.star, { focus: 0 });
@@ -342,7 +342,7 @@ export function Intro() {
     const fromClip = `inset(${f(c.top - T)} ${f(L + p.width - c.right)} ${f(T + p.height - c.bottom)} ${f(c.left - L)} round ${radius.toFixed(2)}px)`;
     const toClip = `inset(0px 0px 0px 0px round ${((store.mobile ? 56 : 42) * store.s).toFixed(2)}px)`;
 
-    gsap.set(q(".panel, .preview, .panel-scrim"), { visibility: "visible" });
+    gsap.set(q(".panel, .journey-stage, .panel-scrim"), { visibility: "visible" });
     group.setAttribute("inert", "");
     document.documentElement.classList.add("panel-open");
 
@@ -355,9 +355,10 @@ export function Intro() {
       .fromTo(q(".panel-anim"), { opacity: 0, y: 40 * m, filter: blur(16) }, {
         opacity: 1, y: 0, filter: blur(0), duration: 0.6, stagger: 0.06, ease: "power3.out",
       }, 0.35)
-      .fromTo(q(".preview"), { opacity: 0, scale: reduce ? 1 : 0.9, filter: blur(20) }, {
-        opacity: 1, scale: 1, filter: blur(0), duration: 0.8, ease: "power3.out",
-      }, 0.3);
+      .fromTo(q(".journey-stage"), { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power1.out" }, 0.2)
+      .fromTo(q(".stage-anim"), { opacity: 0, y: 56 * m, filter: blur(18) }, {
+        opacity: 1, y: 0, filter: blur(0), duration: 0.85, stagger: 0.08, ease: "power3.out",
+      }, 0.35);
     panelTl.current = tl;
     store.closePanel = closePanel;
     (q(".panel-back")[0] as HTMLElement | undefined)?.focus({ preventScroll: true });
@@ -374,7 +375,7 @@ export function Intro() {
     store.closePanel = null;
     document.documentElement.classList.remove("panel-open");
     tl.eventCallback("onReverseComplete", () => {
-      gsap.set(q(".panel, .preview, .panel-scrim"), { visibility: "hidden" });
+      gsap.set(q(".panel, .journey-stage, .panel-scrim"), { visibility: "hidden" });
       (q(".work-group")[0] as HTMLElement).removeAttribute("inert");
       panelTl.current = null;
       store.lenis?.start();
@@ -519,11 +520,31 @@ export function Intro() {
         </div>
       </div>
 
-      {/* ── Frame 6 (on click): project preview + side panel ── */}
+      {/* ── Frame 6 (on click): "My journey" on the left + side panel ── */}
       <div className="panel-scrim" aria-hidden onClick={() => closePanel()} />
-      <div className="preview" aria-hidden>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img key={service.preview} className="swap" src={service.preview} alt="" />
+      {/* visual copy of the journey (desktop); screen readers get it inside the panel */}
+      <div className="journey-stage" aria-hidden>
+        <div key={service.n} className="stage-inner">
+          <p className="stage-eyebrow stage-anim">
+            <span>{service.n}</span>
+            <span className="stage-rule" />
+            <span>{service.title}</span>
+          </p>
+          <h3 className="stage-title stage-anim">
+            My <span className="script">journey</span>
+          </h3>
+          <ol className="stage-steps">
+            {service.journey.map((step, k) => (
+              <li key={step.label} className="stage-step stage-anim">
+                <span className="stage-n">{String(k + 1).padStart(2, "0")}</span>
+                <span className="stage-copy">
+                  <span className="stage-label">{step.label}</span>
+                  <span className="stage-text">{step.text}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
+        </div>
       </div>
       <aside className="panel" role="dialog" aria-modal="true" aria-label="Service details">
         <div className="panel-inner" data-lenis-prevent aria-live="polite">
@@ -544,15 +565,18 @@ export function Intro() {
           </p>
           <div className="panel-journey panel-anim">
             <div key={service.n} className="swap-fade">
-              <p className="journey-head">My journey</p>
-              <ol className="journey-steps">
-                {service.journey.map((step) => (
-                  <li key={step.label} className="journey-step">
-                    <span className="journey-label">{step.label}</span>
-                    <span className="journey-text">{step.text}</span>
-                  </li>
-                ))}
-              </ol>
+              {/* shown on mobile; on desktop the left stage shows it and this stays for screen readers */}
+              <div className="panel-story">
+                <p className="journey-head">My journey</p>
+                <ol className="journey-steps">
+                  {service.journey.map((step) => (
+                    <li key={step.label} className="journey-step">
+                      <span className="journey-label">{step.label}</span>
+                      <span className="journey-text">{step.text}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
               {(service.photos?.length || process.env.NODE_ENV !== "production") && (
                 <div className="journey-photos">
                   {service.photos?.length
