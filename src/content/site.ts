@@ -27,8 +27,26 @@ export const cool = {
     "I’m impressed you got all the way here. That means you’re interested in my portfolio, and that’s fine: I’m interested in knowing you too, when it comes to business.",
     "Let’s dive into the cool Ayoub and what he’s capable of doing.",
   ],
-  capable: "What I’m capable of",
   cta: "Let’s work together",
+  /** 3D work at the top of the page: short loops, muted, no controls. Served from public/media/cool. */
+  work3d: {
+    title: "My 3D",
+    script: "work",
+    films: [
+      { title: "Beyond Excellence", meta: "3D logo animation", src: "/media/cool/3d-beyond.mp4", poster: "/media/cool/3d-beyond.jpg" },
+      { title: "Devorise Media", meta: "3D logo animation", src: "/media/cool/3d-devorise.mp4", poster: "/media/cool/3d-devorise.jpg" },
+    ],
+  },
+  /** Day and night: engineering and creative work, side by side. */
+  dayNight: {
+    title: "Engineer by day,",
+    script: "DJ by night",
+    text: [
+      "I have different hobbies, and they don’t compete with each other. I can be a software engineer during the day and a DJ at night.",
+      "That’s what I love: mixing creative work with the complicated concepts of computing. Code, design, video, 3D and music all come down to structure, timing and feel.",
+      "Being in the tech field doesn’t mean killing your creativity. For me it’s the opposite, and this is just the beginning of a bigger future in the visual field.",
+    ],
+  },
 };
 
 /** Music on the cool page: Leet Music, Velora, DJing. Text segments as in stories. */

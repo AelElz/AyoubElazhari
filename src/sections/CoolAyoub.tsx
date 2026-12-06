@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
-import { cool, music, services, site } from "@/content/site";
+import { cool, music, site } from "@/content/site";
 import Lenis from "lenis";
 import { BackHome } from "@/components/BackHome";
 import { gsap } from "@/lib/gsap";
@@ -11,7 +11,7 @@ import { CoolFinale } from "./CoolFinale";
 /*
  * "The cool Ayoub" (/the-cool-ayoub): the dark page behind the footer link.
  * A note to the visitor who read all the way down, what Ayoub can do (the six
- * services and their journeys), his music journey, then how to reach him.
+ * 3D work, engineer by day and DJ by night, his music journey, then how to reach him.
  */
 const CoolStars = dynamic(() => import("@/three/CoolStars"), { ssr: false });
 
@@ -91,32 +91,45 @@ export function CoolAyoub() {
         </div>
       </section>
 
-      <section className="c-capable" aria-labelledby="c-capable-title">
-        <Star className="c-star-capable" />
-        <h2 className="c-capable-title" id="c-capable-title" data-reveal>
-          {cool.capable}
+      <section className="c-3d" aria-labelledby="c-3d-title">
+        <h2 className="c-capable-title" id="c-3d-title" data-reveal>
+          {cool.work3d.title} <span className="script">{cool.work3d.script}</span>
         </h2>
-        <ol className="c-list">
-          {services.map((s) => (
-            <li className="c-item" key={s.n} data-reveal>
-              <span className="c-n" aria-hidden>
-                {s.n}
-              </span>
-              <div className="c-head">
-                <h3>{s.title}</h3>
-                <p>{s.desc}</p>
-              </div>
-              <ul className="c-steps">
-                {s.journey.map((step) => (
-                  <li key={step.label}>
-                    <b>{step.label}</b>
-                    <span>{step.text}</span>
-                  </li>
-                ))}
-              </ul>
+        <ul className="c-3d-list">
+          {cool.work3d.films.map((f) => (
+            <li key={f.src} data-reveal>
+              <video
+                className="c-3d-video"
+                src={f.src}
+                poster={f.poster}
+                autoPlay
+                muted
+                loop
+                playsInline
+                disablePictureInPicture
+                preload="auto"
+                aria-label={`${f.title}, ${f.meta}`}
+              />
+              <p className="c-3d-meta">
+                <b>{f.title}</b> <span>{f.meta}</span>
+              </p>
             </li>
           ))}
-        </ol>
+        </ul>
+      </section>
+
+      <section className="c-daynight" aria-labelledby="c-daynight-title">
+        <Star className="c-star-capable" />
+        <h2 className="c-capable-title" id="c-daynight-title" data-reveal>
+          {cool.dayNight.title} <span className="script">{cool.dayNight.script}</span>
+        </h2>
+        <div className="c-message c-daynight-text">
+          {cool.dayNight.text.map((line, i) => (
+            <p key={i} data-reveal>
+              {line}
+            </p>
+          ))}
+        </div>
       </section>
 
       <section className="c-music" aria-labelledby="c-music-title">

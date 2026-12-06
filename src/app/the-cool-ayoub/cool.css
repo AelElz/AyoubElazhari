@@ -146,6 +146,24 @@
   text-wrap: pretty;
 }
 
+/* 3D work: muted loops that just play, no controls */
+.c-3d { padding: clamp(40px, 8vh, 100px) var(--pad) 0; }
+.c-3d-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(18px, 3vw, 48px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.c-3d-video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--line); pointer-events: none; }
+.c-3d-meta { margin: 14px 0 0; font-size: clamp(15px, 1.15vw, 19px); letter-spacing: -0.015em; }
+.c-3d-meta span { color: var(--muted); }
+
+/* Engineer by day, DJ by night */
+.c-daynight { padding: clamp(90px, 18vh, 220px) var(--pad) 0; }
+.c-daynight-text { max-width: 60ch; margin-top: 0; }
+
 /* Music journey: chapters like the list above, photos offset across 12 columns like the stories */
 .c-music { padding: clamp(90px, 18vh, 220px) var(--pad) 0; }
 .c-chapter { padding-bottom: clamp(60px, 12vh, 140px); border-bottom: 1px solid var(--line); }
@@ -180,7 +198,7 @@
 
 /* The star: the site's logo star, white. Pops in (like the glass stars), then turns with the scroll. */
 .c-hero,
-.c-capable,
+.c-daynight,
 .c-music,
 .c-contact { position: relative; }
 .c-star {
@@ -208,7 +226,7 @@
 .c-wordmark > span:not(.c-star),
 .c-end { position: relative; z-index: 1; }
 .c-hero > :not(.c-star),
-.c-capable > :not(.c-star),
+.c-daynight > :not(.c-star),
 .c-music > :not(.c-star),
 .c-contact > :not(.c-star) { position: relative; z-index: 1; }
 .c-star-hero { --size: clamp(140px, 22vw, 420px); right: var(--pad); top: 14%; }
@@ -296,6 +314,7 @@
   .c-gallery { grid-template-columns: 1fr; gap: 14px; }
   .c-gallery .c-photo { grid-column: 1 / -1 !important; margin-top: 0 !important; }
   .c-chapter { padding-bottom: 48px; }
+  .c-3d-list { grid-template-columns: 1fr; gap: 28px; }
   .c-star-hero { --size: 110px; top: 2%; }
   .c-star-capable,
   .c-star-music { top: 56px; }

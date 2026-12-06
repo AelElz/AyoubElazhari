@@ -23,3 +23,5 @@ design-source
 
 # videos are served from Cloudflare R2 (scripts/upload-r2.sh), not from git
 public/**/*.mp4
+# small 3D loops for the cool page are served from the site itself
+!public/media/cool/*.mp4
