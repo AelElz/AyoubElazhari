@@ -62,10 +62,8 @@ export const stories: Story[] = [
           ],
         ],
         photos: [
-          ocp("references", "A slide titled From Insight to Concept, References and Visual Language.", 1044, 876),
-          ocp("insight", "A speaker points at a confidence and knowledge curve on the big screen.", 1356, 1112),
-          ocp("insight-wide", "The full room facing the screen during the storytelling talk.", 1800, 760),
-          ocp("qa", "The Q&A slide on the screens, with the audience on white sofas.", 1013, 1800),
+          ocp("after-1", "Two people laughing together at the masterclass.", 1350, 1800),
+          ocp("after-2", "Two people posing for a photo at the masterclass.", 1350, 1800),
         ],
       },
       {
@@ -85,8 +83,8 @@ export const stories: Story[] = [
           ],
         ],
         photos: [
-          ocp("after-1", "Two people laughing together at the event.", 1350, 1800),
-          ocp("after-2", "Two people posing for a photo at the event.", 1350, 1800),
+          ocp("references", "A slide titled From Insight to Concept, References and Visual Language.", 1044, 876),
+          ocp("insight", "A speaker points at a confidence and knowledge curve on the big screen.", 1356, 1112),
         ],
       },
     ],
