@@ -102,8 +102,6 @@ export const music: {
         coolPhoto("live-band", "A guitarist, a bassist and a singer playing under the canopies.", 1800, 1200),
         coolPhoto("live-percussion", "A musician playing metal castanets.", 1800, 1200),
         coolPhoto("live-keys", "A keyboard player between a singer and a guitarist.", 1800, 1200),
-        coolPhoto("live-hands", "Hands on the keys of a white keyboard.", 1800, 1200),
-        coolPhoto("live-drums", "A drummer at an electronic drum kit.", 1800, 1200),
       ],
     },
     {
