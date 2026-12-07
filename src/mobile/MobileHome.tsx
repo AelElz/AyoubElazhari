@@ -6,6 +6,8 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties, type Poin
 import { about, contactPrint, cool, hero, nav, portrait, portraitLinks, services, site } from "@/content/site";
 import { media } from "@/lib/media";
 import { doneReturn, peekSpot } from "@/lib/returnSpot";
+import { revealPage } from "@/lib/pageBlur";
+import { VeilLink } from "@/components/VeilLink";
 import "./mobile.css";
 
 /*
@@ -75,7 +77,10 @@ export function MobileHome() {
   useEffect(() => {
     if (!window.matchMedia(PHONE).matches) return;
     const spot = peekSpot();
-    if (!spot) return;
+    if (!spot) {
+      revealPage(); // came in through the blur cut: come into focus
+      return;
+    }
     introPlayed = true;
     setIntro(false);
     setLoader(false);
@@ -83,6 +88,7 @@ export function MobileHome() {
       const y = spot.w === window.innerWidth ? spot.y : (document.getElementById("m-projects")?.offsetTop ?? 0);
       window.scrollTo({ top: y, behavior: "instant" });
       doneReturn();
+      revealPage(); // back in place under the blur: come into focus
     });
     return () => cancelAnimationFrame(raf);
   }, []);
@@ -531,13 +537,13 @@ export function MobileHome() {
             <span className="m-more-icon" aria-hidden>↗</span>
           </Link>
           {PROJECTS.map((p) => (
-            <Link key={p.slug} href={`/work/${p.slug}`} className={`m-pcard is-link ${p.cls}`} data-reveal="card3d">
+            <VeilLink key={p.slug} href={`/work/${p.slug}`} className={`m-pcard is-link ${p.cls}`} data-reveal="card3d">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={`/images/m/${p.img}.webp`} alt="" loading="lazy" decoding="async" />
               <span className="m-pcard-label">
                 {p.service.title} <span aria-hidden>↗</span>
               </span>
-            </Link>
+            </VeilLink>
           ))}
         </div>
       </section>

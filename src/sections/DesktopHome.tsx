@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { ScrollTrigger } from "@/lib/gsap";
 import { settleScroll } from "@/lib/pageCut";
+import { revealPage } from "@/lib/pageBlur";
 import { doneReturn, peekSpot } from "@/lib/returnSpot";
 import { store } from "@/lib/store";
 import { Header } from "@/components/Header";
@@ -18,7 +19,10 @@ export default function DesktopHome() {
   // Back from a project page: jump to the spot the visitor left from, every scroll animation settled there.
   useEffect(() => {
     const spot = peekSpot();
-    if (!spot) return;
+    if (!spot) {
+      revealPage(); // came in through the blur cut: come into focus
+      return;
+    }
     let raf = 0;
     let tries = 0;
     const go = () => {
@@ -33,6 +37,7 @@ export default function DesktopHome() {
       lenis.scrollTo(same ? spot.y : projects(), { immediate: true, force: true });
       settleScroll();
       doneReturn();
+      revealPage(); // back in place under the blur: come into focus
     };
     raf = requestAnimationFrame(go);
     return () => cancelAnimationFrame(raf);

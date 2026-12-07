@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { portraitLinks, site } from "@/content/site";
 import { stories } from "@/content/stories";
 import { BackHome } from "@/components/BackHome";
+import { PageIn } from "@/components/PageIn";
 import { Story } from "@/sections/work/Story";
 import "../work.css";
 import "../story.css";
@@ -26,6 +27,7 @@ export default async function WorkDetail({ params }: Props) {
   const { service } = item;
   return (
     <main className="work-detail">
+      <PageIn />
       <BackHome>← {site.shortName}</BackHome>
       <article>
         <h1>{service.title}</h1>

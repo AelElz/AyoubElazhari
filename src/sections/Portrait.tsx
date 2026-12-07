@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import Link from "next/link";
+import { VeilLink } from "@/components/VeilLink";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { MOBILE_DROP, store } from "@/lib/store";
 import { pos } from "@/lib/style";
@@ -146,7 +147,7 @@ export function Portrait() {
       </Link>
 
       {portraitLinks.map(({ slug, service }) => (
-        <Link key={slug} className="portrait-card-link" hidden href={`/work/${slug}`}
+        <VeilLink key={slug} className="portrait-card-link" hidden href={`/work/${slug}`}
           aria-label={service.title} title={service.title} />
       ))}
     </section>

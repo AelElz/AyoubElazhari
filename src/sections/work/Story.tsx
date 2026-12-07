@@ -5,6 +5,7 @@ import { useEffect, useRef } from "react";
 import { site } from "@/content/site";
 import type { Segment, Story as StoryData, StoryPhoto } from "@/content/stories";
 import { BackHome } from "@/components/BackHome";
+import { revealPage } from "@/lib/pageBlur";
 
 /*
  * A project story: split hero (cover photo, title, intro), numbered chapters
@@ -48,6 +49,15 @@ export function Story({ story }: { story: StoryData }) {
   useEffect(() => {
     const el = root.current;
     if (!el) return;
+    // Open at the top. The home page leaves the window scrolled (and the phone
+    // stylesheet makes scrolling smooth), so Next's own scroll to the top would
+    // glide down from the old spot: jump there at once instead, before the reveal.
+    const toTop = () => window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    toTop();
+    const raf = requestAnimationFrame(() => {
+      toTop();
+      revealPage(); // came in through the blur cut: come into focus at the top
+    });
     el.classList.add("s-js");
     const io = new IntersectionObserver(
       (entries) => {
@@ -59,9 +69,16 @@ export function Story({ story }: { story: StoryData }) {
       },
       { rootMargin: "0px 0px -12% 0px" },
     );
-    el.querySelectorAll("[data-reveal]").forEach((n) => io.observe(n));
-    return () => io.disconnect();
-  }, []);
+    // observe once the jump has landed, so only the top of the page blurs in first
+    const raf2 = requestAnimationFrame(() => {
+      el.querySelectorAll("[data-reveal]").forEach((n) => io.observe(n));
+    });
+    return () => {
+      cancelAnimationFrame(raf);
+      cancelAnimationFrame(raf2);
+      io.disconnect();
+    };
+  }, [story.slug]);
 
   return (
     <main className="work-page s-page" ref={root}>
